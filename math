@@ -1,0 +1,3801 @@
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Kuiz Interaktif 3D Flashcard Matematik Tahun 6 (KSSR Semakan) - 8 Topik, 80 Soalan Bernota, Graf Donat, Audio & Grafik." />
+  <title>Kuiz 3D Matematik Tahun 6 — Bernota & Interaktif</title>
+  <style>
+    /* =====================================================
+       TEMA & PEMBOLEH UBAH CSS (MODEN, CERIA & RESPONSIF)
+       ===================================================== */
+    :root {
+      --bg-deep: #0b1120;
+      --bg-mid: #13203d;
+      --bg-accent: #1b2f58;
+      --surface: rgba(255, 255, 255, 0.08);
+      --surface-strong: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+      --card-bg: #ffffff;
+      --card-text: #0f172a;
+      --card-sub: #475569;
+      --green: #10b981;
+      --green-dark: #047857;
+      --green-soft: #d1fae5;
+      --red: #f43f5e;
+      --red-dark: #be123c;
+      --red-soft: #ffe4e6;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --indigo: #6366f1;
+      --sky: #0ea5e9;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-3d: 0 28px 60px -18px rgba(2, 6, 23, 0.65);
+      --shadow-soft: 0 12px 30px -12px rgba(2, 6, 23, 0.45);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--text-light);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.34), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.28), transparent 34%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.20), transparent 38%),
+        linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #0e172a 100%);
+      background-attachment: fixed;
+      overflow-x: clip;
+      line-height: 1.5;
+    }
+
+    /* Kanvas Konfeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Struktur Utama */
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header / Bar Atas */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(99, 102, 241, 0.45));
+    }
+
+    .brand h1 {
+      font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-light);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-strong);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.active {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    /* Navigasi Tab Utama */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.22s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #6366f1 0%, #0ea5e9 100%);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 12px 28px -10px rgba(99, 102, 241, 0.7);
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeUp 0.36s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Mini */
+    .hero-banner {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 24px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.24), rgba(14, 165, 233, 0.14));
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.85);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.95);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* Kad Ringkasan Graf Donat di Hero */
+    .hero-donut-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid var(--border);
+    }
+
+    .donut-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .donut-svg {
+      transform: rotate(-90deg);
+      display: block;
+    }
+
+    .donut-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.12);
+    }
+
+    .donut-seg {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1), stroke-dasharray 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .donut-pct {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .donut-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Tajuk Seksyen */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================
+       KAROUSEL 3D TOPIK (LAMAN UTAMA)
+       ===================================================== */
+    .carousel-shell {
+      position: relative;
+      padding: 16px 0 10px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .carousel-viewport {
+      width: 100%;
+      height: 360px;
+      perspective: 1250px;
+      -webkit-perspective: 1250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: visible;
+    }
+
+    .carousel-ring {
+      width: 268px;
+      height: 320px;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .topic-3d-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 20px 18px 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: var(--shadow-3d);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      cursor: pointer;
+      transition: opacity 0.45s ease, filter 0.45s ease, box-shadow 0.35s ease;
+    }
+
+    .topic-3d-card.is-back {
+      opacity: 0.32;
+      filter: brightness(0.75);
+    }
+
+    .topic-3d-card.is-side {
+      opacity: 0.78;
+      filter: brightness(0.92);
+    }
+
+    .topic-3d-card.is-front {
+      opacity: 1;
+      filter: none;
+      box-shadow: 0 30px 64px -16px rgba(0, 0, 0, 0.75), 0 0 0 2px rgba(255, 255, 255, 0.35);
+    }
+
+    .topic-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .topic-badge-num {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .topic-emoji-big {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      margin: 10px 0 8px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .topic-3d-card h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.24;
+      margin-bottom: 6px;
+    }
+
+    .topic-3d-card .topic-sub {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.35;
+    }
+
+    .topic-mini-progress {
+      margin-top: 12px;
+    }
+
+    .mini-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.26);
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #fff;
+      transition: width 0.5s ease;
+    }
+
+    .mini-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .topic-start-pill {
+      margin-top: 10px;
+      width: 100%;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0f172a;
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .ctrl-arrow {
+      appearance: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .ctrl-arrow:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: scale(1.08);
+    }
+
+    .ctrl-arrow:active {
+      transform: scale(0.94);
+    }
+
+    .ctrl-counter {
+      min-width: 128px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-light);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    /* Grid Pantas 8 Topik */
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .topic-tile {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.54);
+      border-radius: 20px;
+      padding: 15px;
+      color: #fff;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .topic-tile:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .topic-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .topic-tile h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    .topic-tile small {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* =====================================================
+       PAPARAN KUIZ FLASHCARD 3D INTERAKTIF
+       ===================================================== */
+    .quiz-top-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .topic-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topic-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 10px 36px 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: #1e293b;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    /* Grid Ruang Kuiz + Panel Donat */
+    .quiz-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(260px, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Bar Nombor Soalan 1-10 */
+    .q-dots-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .q-dot {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .q-dot:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .q-dot.correct {
+      background: rgba(16, 185, 129, 0.85);
+      border-color: #6ee7b7;
+      color: #fff;
+    }
+
+    .q-dot.wrong {
+      background: rgba(244, 63, 94, 0.85);
+      border-color: #fda4af;
+      color: #fff;
+    }
+
+    .q-dot.active {
+      box-shadow: 0 0 0 3px #ffffff, 0 8px 18px rgba(0, 0, 0, 0.4);
+      transform: scale(1.1);
+    }
+
+    /* Pentas Karousel Flashcard 3D */
+    .flash-stage {
+      position: relative;
+      width: 100%;
+      padding: 12px 0 8px;
+      touch-action: pan-y;
+    }
+
+    .flash-viewport {
+      width: 100%;
+      height: 550px;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+    }
+
+    .flash-ring {
+      width: min(92vw, 490px);
+      height: 520px;
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flash-slot {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: opacity 0.4s ease;
+    }
+
+    .flash-slot.hidden-far {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .flash-slot.side-card {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .flash-slot.active-card {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Kad Boleh Terbalik 3D (Depan = Soalan, Belakang = Penyelesaian) */
+    .flipper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flipper.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: var(--card-bg);
+      color: var(--card-text);
+      padding: 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: var(--shadow-3d);
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      overflow-y: auto;
+    }
+
+    .card-face.front {
+      transform: rotateY(0deg);
+      pointer-events: auto;
+    }
+
+    .flipper.is-flipped .card-face.front {
+      pointer-events: none;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      pointer-events: none;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .flipper.is-flipped .card-face.back {
+      pointer-events: auto;
+    }
+
+    .card-color-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      border-radius: 26px 26px 0 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .q-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .card-mini-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+
+    .chip-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Kotak Ilustrasi SVG Soalan */
+    .visual-stage {
+      width: 100%;
+      height: 148px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .visual-stage svg {
+      max-width: 100%;
+      max-height: 140px;
+      display: block;
+    }
+
+    .question-text {
+      font-size: clamp(1rem, 2.3vw, 1.18rem);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.38;
+      text-align: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    /* Petunjuk Nota Pada Kad */
+    .hint-box {
+      display: none;
+      margin: 0 0 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .hint-box.show {
+      display: block;
+      animation: fadeUp 0.25s ease;
+    }
+
+    /* 2 Pilihan Jawapan A / B */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .choice-btn {
+      appearance: none;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 13px 12px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 86px;
+      text-align: center;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--indigo);
+      background: #eef2ff;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -10px rgba(99, 102, 241, 0.55);
+    }
+
+    .choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .choice-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: #1e293b;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-val {
+      font-size: clamp(0.92rem, 2.2vw, 1.04rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #0f172a;
+    }
+
+    .choice-btn.selected-correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .choice-btn.selected-correct .choice-letter {
+      background: var(--green-dark);
+    }
+
+    .choice-btn.selected-wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.25);
+    }
+
+    .choice-btn.selected-wrong .choice-letter {
+      background: var(--red-dark);
+    }
+
+    .flip-prompt-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 9px;
+    }
+
+    /* Muka Belakang Kad (Jawapan & Cara Kira) */
+    .result-banner {
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 12px;
+    }
+
+    .result-banner.is-correct {
+      background: var(--green-soft);
+      border: 2px solid var(--green);
+      color: #064e3b;
+    }
+
+    .result-banner.is-wrong {
+      background: var(--red-soft);
+      border: 2px solid var(--red);
+      color: #881337;
+    }
+
+    .result-banner.is-neutral {
+      background: #e0e7ff;
+      border: 2px solid #6366f1;
+      color: #312e81;
+    }
+
+    .result-emoji {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .result-banner h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .result-banner p {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .answer-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+    }
+
+    .answer-box-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+
+    .answer-final {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .steps-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 11px;
+    }
+
+    .steps-box h5 {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .steps-list li {
+      font-size: 0.86rem;
+      color: #1e293b;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.38;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .note-tip {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: #78350f;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .back-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .back-btn {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .back-btn:hover { transform: translateY(-2px); }
+    .back-btn:active { transform: scale(0.97); }
+    .back-btn.flip-back { background: #e2e8f0; color: #0f172a; }
+    .back-btn.next-q { background: linear-gradient(135deg, #6366f1, #0ea5e9); color: #fff; }
+
+    /* Panel Sisi Graf Donat Topik Aktif */
+    .quiz-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .glass-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .glass-card h4 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .side-donut-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .side-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+
+    .mini-stat-box {
+      padding: 9px 6px;
+      border-radius: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mini-stat-box strong {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .mini-stat-box span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .topic-note-preview {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .topic-note-preview ul {
+      padding-left: 18px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .topic-note-preview li strong {
+      color: #f8fafc;
+    }
+
+    /* Banner Tamat Topik */
+    .finish-toast {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(14, 165, 233, 0.25));
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .finish-toast.show {
+      display: flex;
+      animation: fadeUp 0.35s ease;
+    }
+
+    /* =====================================================
+       PAPARAN NOTA RINGKAS (8 TOPIK)
+       ===================================================== */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      border-radius: 24px;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .note-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .note-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .note-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .note-card .note-kssr {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .formula-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid #38bdf8;
+      font-size: 0.88rem;
+      color: #f8fafc;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .note-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+    }
+
+    .note-bullets li {
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .note-bullets li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      color: #fbbf24;
+      font-size: 0.8rem;
+    }
+
+    /* =====================================================
+       PAPARAN GRAF DONAT & KEPUTUSAN
+       ===================================================== */
+    .analytics-top {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .donut-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .topic-donut-card {
+      border-radius: 22px;
+      padding: 16px 14px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .topic-donut-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .topic-donut-card h5 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      min-height: 2.5em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+    }
+
+    .donut-counts {
+      display: flex;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .review-item {
+      padding: 13px 15px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .review-item h6 {
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .review-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .dl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    .footer-note {
+      margin-top: 32px;
+      text-align: center;
+      color: rgba(203, 213, 225, 0.78);
+      font-size: 0.8rem;
+    }
+
+    /* =====================================================
+       RESPONSIF (TABLET & TELEFON PINTAR)
+       ===================================================== */
+    @media (max-width: 1024px) {
+      .hero-banner { grid-template-columns: 1fr; }
+      .quiz-workspace { grid-template-columns: 1fr; }
+      .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .donut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .analytics-top { grid-template-columns: 1fr; }
+      .notes-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .app-shell { padding: 10px 12px 54px; }
+      .topbar { padding: 12px 14px; }
+      .nav-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .nav-tab { font-size: 0.82rem; padding: 10px 8px; }
+      .carousel-viewport { height: 340px; }
+      .carousel-ring { width: 238px; height: 300px; }
+      .flash-viewport { height: 565px; }
+      .flash-ring { width: min(94vw, 390px); height: 540px; }
+      .card-face { padding: 16px 14px; }
+      .visual-stage { height: 132px; }
+      .choice-btn { min-height: 78px; padding: 11px 8px; }
+      .donut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .hero-donut-box { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 420px) {
+      .topic-grid { grid-template-columns: 1fr; }
+      .donut-grid { grid-template-columns: 1fr; }
+      .choices-grid { gap: 8px; }
+      .back-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- BAR ATAS -->
+    <header class="topbar">
+      <div class="brand" onclick="switchView('home')" role="button" tabindex="0" aria-label="Laman Utama">
+        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgCube" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#6366F1"/>
+              <stop offset="1" stop-color="#0EA5E9"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="18" fill="url(#bgCube)"/>
+          <polygon points="32,12 52,23 32,34 12,23" fill="#ffffff" fill-opacity="0.92"/>
+          <polygon points="12,23 32,34 32,54 12,43" fill="#bae6fd"/>
+          <polygon points="52,23 32,34 32,54 52,43" fill="#a5b4fc"/>
+          <text x="32" y="28" text-anchor="middle" font-size="14" font-weight="900" fill="#312e81">6</text>
+          <text x="22" y="44" text-anchor="middle" font-size="13" font-weight="900" fill="#0369a1">+</text>
+          <text x="42" y="44" text-anchor="middle" font-size="13" font-weight="900" fill="#3730a3">÷</text>
+        </svg>
+        <div>
+          <h1>Kuiz 3D Matematik Tahun 6</h1>
+          <p>8 Topik • 80 Soalan Bernota • Flashcard Interaktif</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="stat-pill" title="Jumlah jawapan betul dan salah">
+          <span class="stat-dot" style="background: var(--green);"></span>
+          <span id="hdr-correct">0</span>
+          <span style="opacity:.4">|</span>
+          <span class="stat-dot" style="background: var(--red);"></span>
+          <span id="hdr-wrong">0</span>
+          <span style="opacity:.4">|</span>
+          <span id="hdr-progress">0/80</span>
+        </div>
+
+        <button id="btn-sound" class="icon-btn active" type="button" onclick="toggleSound()" title="Hidup atau matikan kesan bunyi">
+          🔊 <span>Audio</span>
+        </button>
+
+        <button class="icon-btn" type="button" onclick="downloadSelfApp()" title="Muat turun fail index.html">
+          ⬇️ <span>Muat Turun</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVIGASI TAB -->
+    <nav class="nav-tabs" aria-label="Menu Utama">
+      <button class="nav-tab active" data-view="home" onclick="switchView('home')">🏠 Karousel Topik</button>
+      <button class="nav-tab" data-view="quiz" onclick="switchView('quiz')">🎮 Kuiz Flashcard 3D</button>
+      <button class="nav-tab" data-view="notes" onclick="switchView('notes')">📘 Nota Ringkas</button>
+      <button class="nav-tab" data-view="stats" onclick="switchView('stats')">📊 Graf Donat & Skor</button>
+    </nav>
+
+    <!-- =====================================================
+         PAPARAN 1: LAMAN UTAMA & KAROUSEL 3D TOPIK
+         ===================================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div>
+          <h2>Belajar Matematik Tahun 6 Dengan Cara 3D Yang Seronok! 🚀</h2>
+          <p>
+            Pilih mana-mana daripada <strong>8 topik KSSR Semakan</strong>, putar kad <strong>3D interaktif</strong>,
+            jawab pilihan <strong>A atau B</strong>, dengar kesan bunyi ceria dan semak
+            <strong>langkah penyelesaian penuh</strong> berserta <strong>graf donat prestasi</strong>.
+          </p>
+          <div class="hero-cta-row">
+            <button class="btn-primary" type="button" onclick="openTopicQuiz(topics[topicCarouselIndex].id)">
+              ▶️ Mula Topik Pilihan
+            </button>
+            <button class="btn-secondary" type="button" onclick="switchView('notes')">
+              📘 Baca Nota Ringkas
+            </button>
+            <button class="btn-secondary" type="button" onclick="switchView('stats')">
+              📊 Lihat Graf Donat
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-donut-box">
+          <div id="hero-donut-container"></div>
+          <div class="legend-list" id="hero-donut-legend"></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>🎠 Karousel Topik 3D (8 Topik × 10 Soalan)</h3>
+        <span class="section-hint">Leret, guna kekunci ← / →, atau klik kad depan untuk mula</span>
+      </div>
+
+      <div class="carousel-shell" id="topic-carousel-shell">
+        <div class="carousel-viewport">
+          <div class="carousel-ring" id="topic-carousel-ring"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="ctrl-arrow" type="button" onclick="rotateTopicCarousel(-1)" aria-label="Topik sebelumnya">‹</button>
+          <div class="ctrl-counter" id="topic-carousel-counter">Topik 1 / 8</div>
+          <button class="ctrl-arrow" type="button" onclick="rotateTopicCarousel(1)" aria-label="Topik seterusnya">›</button>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 28px;">
+        <h3>🗂️ Pilih Topik Secara Pantas</h3>
+        <span class="section-hint">Klik mana-mana jubin untuk terus ke kuiz</span>
+      </div>
+      <div class="topic-grid" id="quick-topic-grid"></div>
+    </section>
+
+    <!-- =====================================================
+         PAPARAN 2: KUIZ FLASHCARD 3D INTERAKTIF
+         ===================================================== -->
+    <section id="view-quiz" class="view-section">
+      <div class="quiz-top-panel">
+        <div class="topic-select-wrap">
+          <label for="quiz-topic-select" style="font-size:0.86rem;font-weight:800;">Topik:</label>
+          <select id="quiz-topic-select" class="topic-select" onchange="openTopicQuiz(this.value)"></select>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button class="icon-btn" type="button" onclick="flipActiveCard()">🔄 Pusing Kad</button>
+          <button class="icon-btn" type="button" onclick="resetCurrentTopic()" title="Ulang semula topik ini">♻️ Ulang Topik</button>
+          <button class="icon-btn" type="button" onclick="switchView('notes')">📘 Nota</button>
+        </div>
+      </div>
+
+      <div class="quiz-workspace">
+        <!-- Lajur Kiri: Karousel Flashcard 3D -->
+        <div>
+          <div class="q-dots-bar" id="q-dots-bar"></div>
+
+          <div class="flash-stage" id="flash-stage">
+            <div class="flash-viewport">
+              <div class="flash-ring" id="flash-ring"></div>
+            </div>
+          </div>
+
+          <div class="carousel-controls">
+            <button class="ctrl-arrow" type="button" onclick="moveQuestion(-1)" aria-label="Soalan sebelumnya">‹</button>
+            <div class="ctrl-counter" id="q-counter">Soalan 1 / 10</div>
+            <button class="ctrl-arrow" type="button" onclick="moveQuestion(1)" aria-label="Soalan seterusnya">›</button>
+          </div>
+
+          <p style="text-align:center;font-size:0.78rem;color:var(--text-muted);margin-top:8px;">
+            💡 Tip papan kekunci: tekan <strong>A</strong> / <strong>B</strong> untuk jawab, <strong>←</strong> / <strong>→</strong> untuk tukar kad, <strong>Space</strong> untuk pusing kad.
+          </p>
+
+          <div class="finish-toast" id="finish-toast">
+            <div>
+              <h4 id="finish-title" style="font-size:1.05rem;font-weight:800;">🎉 Tahniah! Semua 10 soalan selesai!</h4>
+              <p id="finish-sub" style="font-size:0.86rem;color:#e2e8f0;"></p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn-primary" type="button" onclick="goNextTopic()">➡️ Topik Seterusnya</button>
+              <button class="btn-secondary" type="button" onclick="switchView('stats')">📊 Semua Graf Donat</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lajur Kanan: Graf Donat Topik & Nota Pantas -->
+        <aside class="quiz-side-panel">
+          <div class="glass-card">
+            <h4>🍩 Graf Donat Topik Ini</h4>
+            <div class="side-donut-center">
+              <div id="topic-donut-container"></div>
+              <div class="side-stats-row">
+                <div class="mini-stat-box">
+                  <strong id="side-correct" style="color:#34d399;">0</strong>
+                  <span>Betul</span>
+                </div>
+                <div class="mini-stat-box">
+                  <strong id="side-wrong" style="color:#fb7185;">0</strong>
+                  <span>Salah</span>
+                </div>
+                <div class="mini-stat-box">
+                  <strong id="side-left" style="color:#cbd5e1;">10</strong>
+                  <span>Belum</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h4>📝 Nota Pantas Topik</h4>
+            <div class="topic-note-preview" id="side-topic-notes"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PAPARAN 3: NOTA RINGKAS 8 TOPIK
+         ===================================================== -->
+    <section id="view-notes" class="view-section">
+      <div class="section-head">
+        <h3>📘 Nota Ringkas & Rumus Penting Matematik Tahun 6</h3>
+        <button class="btn-secondary" type="button" onclick="downloadNotesReport()">⬇️ Muat Turun Nota (.html)</button>
+      </div>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+
+    <!-- =====================================================
+         PAPARAN 4: GRAF DONAT & KEPUTUSAN KESELURUHAN
+         ===================================================== -->
+    <section id="view-stats" class="view-section">
+      <div class="analytics-top">
+        <div class="glass-card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
+          <h4>🍩 Prestasi Keseluruhan (80 Soalan)</h4>
+          <div id="overall-donut-big"></div>
+          <div class="legend-list" id="overall-donut-legend" style="flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px;"></div>
+        </div>
+
+        <div class="glass-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+          <div>
+            <h4>🏆 Ringkasan Pencapaian & Muat Turun</h4>
+            <p id="overall-summary-text" style="font-size:0.94rem;color:var(--text-muted);line-height:1.55;">
+              Mula jawab soalan untuk melihat analisis prestasi mengikut topik dan cadangan ulang kaji.
+            </p>
+            <div class="side-stats-row" style="margin-top:14px;">
+              <div class="mini-stat-box">
+                <strong id="stat-total-correct" style="color:#34d399;">0</strong>
+                <span>Jumlah Betul</span>
+              </div>
+              <div class="mini-stat-box">
+                <strong id="stat-total-wrong" style="color:#fb7185;">0</strong>
+                <span>Jumlah Salah</span>
+              </div>
+              <div class="mini-stat-box">
+                <strong id="stat-total-left" style="color:#cbd5e1;">80</strong>
+                <span>Belum Dijawab</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dl-bar">
+            <button class="btn-primary" type="button" onclick="downloadResultsReport()">📄 Muat Turun Laporan (.html)</button>
+            <button class="btn-secondary" type="button" onclick="downloadSelfApp()">💾 Muat Turun Aplikasi (index.html)</button>
+            <button class="btn-secondary" type="button" onclick="resetAllProgress()" style="border-color:rgba(244,63,94,0.45);color:#fecdd3;">🗑️ Set Semula Semua</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>📊 Graf Donat Mengikut Topik (Betul vs Salah)</h3>
+        <span class="section-hint">Klik butang Ulang Kaji pada mana-mana kad untuk terus berlatih</span>
+      </div>
+      <div class="donut-grid" id="topic-donuts-grid"></div>
+
+      <div class="glass-card" style="margin-top:22px;">
+        <h4>🔎 Senarai Soalan Yang Perlu Diulang Kaji (Salah)</h4>
+        <div id="mistakes-review"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Kuiz 3D Matematik Tahun 6 (KSSR Semakan) • 100% HTML5, CSS3, JavaScript Tulen, SVG &amp; Web Audio API • Sedia untuk GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. ENJIN AUDIO (WEB AUDIO API - TIADA FAIL LUARAN DIPERLUKAN)
+       ===================================================================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!enabled) return null;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function tone(freq, duration, type = "sine", vol = 0.14, delay = 0, endFreq = null) {
+        const c = ensureCtx();
+        if (!c) return;
+        const t = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t);
+        if (endFreq !== null) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), t + duration);
+        }
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(vol, t + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle() {
+          enabled = !enabled;
+          if (enabled) this.click();
+          return enabled;
+        },
+        click() {
+          tone(580, 0.07, "triangle", 0.09, 0, 740);
+        },
+        slide() {
+          tone(300, 0.11, "sine", 0.06, 0, 460);
+        },
+        flip() {
+          tone(420, 0.09, "triangle", 0.08, 0, 260);
+        },
+        correct() {
+          tone(523.25, 0.14, "triangle", 0.16, 0);
+          tone(659.25, 0.14, "triangle", 0.16, 0.09);
+          tone(783.99, 0.22, "triangle", 0.17, 0.18);
+          tone(1046.5, 0.34, "sine", 0.15, 0.27);
+        },
+        wrong() {
+          tone(310, 0.16, "sawtooth", 0.08, 0, 250);
+          tone(220, 0.24, "triangle", 0.12, 0.12, 165);
+        },
+        fanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.1, 0.2, 0.3, 0.44, 0.56];
+          notes.forEach((f, i) => tone(f, i === 5 ? 0.45 : 0.14, "triangle", 0.16, times[i]));
+        }
+      };
+    })();
+
+    /* Baca teks soalan (Web Speech API, dengan pilihan selamat jika disokong) */
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "ms-MY";
+        utter.rate = 0.96;
+        utter.pitch = 1.02;
+        window.speechSynthesis.speak(utter);
+      } catch (e) { /* diabaikan secara selamat */ }
+    }
+
+    /* =====================================================================
+       2. BANK DATA LENGKAP: 8 TOPIK × 10 SOALAN = 80 SOALAN BERNONTA
+       ===================================================================== */
+    const topics = [
+      {
+        id: "nombor",
+        title: "Nombor Bulat & Operasi Asas",
+        shortTitle: "Nombor Bulat",
+        emoji: "🔢",
+        grad: "linear-gradient(135deg, #6366f1 0%, #4338ca 100%)",
+        color: "#6366f1",
+        formula: "1 juta = 1 000 000 | 1/2 juta = 500 000 | 1/4 juta = 250 000 | Tertib: ( ) → × ÷ → + −",
+        notes: [
+          "Tukarkan perpuluhan juta kepada nombor bulat dengan mendarab 1 000 000.",
+          "Nombor perdana hanya boleh dibahagi tepat dengan 1 dan dirinya sendiri (2, 3, 5, 7, 11, 13, 17, 19, 23, 29...).",
+          "Nombor gubahan mempunyai lebih daripada 2 faktor (contoh: 4, 9, 15, 21, 27).",
+          "Ikut tertib operasi: kurungan dahulu, kemudian darab/bahagi, akhir sekali tambah/tolak."
+        ],
+        questions: [
+          {
+            q: "Nilai bagi 2.4 juta ialah:",
+            a: "2 400 000", b: "240 000", ans: "A",
+            hint: "Darabkan 2.4 dengan 1 000 000 (gerak titik 6 tempat ke kanan).",
+            steps: ["Tulis 2.4 × 1 000 000.", "Gerakkan titik perpuluhan 6 tempat ke kanan.", "Hasilnya ialah 2 400 000."],
+            note: "Perpuluhan juta × 1 000 000 = Nombor bulat.",
+            vis: { t: "numCard", top: "Perpuluhan Juta", main: "2.4 juta", sub: "× 1 000 000" }
+          },
+          {
+            q: "Bundarkan 3 648 920 kepada ratus ribu terdekat.",
+            a: "3 700 000", b: "3 600 000", ans: "B",
+            hint: "Lihat digit di nilai tempat puluh ribu (iaitu digit 4).",
+            steps: ["Digit ratus ribu ialah 6.", "Digit di sebelah kanannya (puluh ribu) ialah 4 (< 5).", "Kekalkan 6 dan tukar semua digit selepasnya kepada 0 → 3 600 000."],
+            note: "Jika digit kanan 0–4 kekal; jika 5–9 tambah 1.",
+            vis: { t: "numCard", top: "Bundar Ratus Ribu", main: "3 648 920", sub: "Lihat digit 4" }
+          },
+          {
+            q: "Hitung: 15 + 6 × 8 = ?",
+            a: "63", b: "168", ans: "A",
+            hint: "Jangan tambah dahulu! Buat operasi darab sebelum tambah.",
+            steps: ["Utamakan darab: 6 × 8 = 48.", "Kemudian tambah: 15 + 48 = 63."],
+            note: "Tertib operasi: Darab dan bahagi lebih awal daripada tambah dan tolak.",
+            vis: { t: "bodmas", expr: "15 + 6 × 8" }
+          },
+          {
+            q: "Antara berikut, yang manakah nombor perdana?",
+            a: "21", b: "23", ans: "B",
+            hint: "Nombor perdana tidak boleh dibahagi tepat dengan 2, 3, 5 atau 7.",
+            steps: ["Semak 21: 21 = 3 × 7 (nombor gubahan).", "Semak 23: hanya boleh dibahagi 1 dan 23.", "Jadi 23 ialah nombor perdana."],
+            note: "Nombor perdana hanya ada tepat 2 faktor.",
+            vis: { t: "compare", left: "21", right: "23", label: "Nombor Perdana?" }
+          },
+          {
+            q: "Tukarkan 3 1/4 juta kepada nombor bulat.",
+            a: "3 250 000", b: "3 140 000", ans: "A",
+            hint: "Ingat: 1/4 juta = 250 000.",
+            steps: ["3 juta = 3 000 000.", "1/4 juta = 1/4 × 1 000 000 = 250 000.", "Jumlahkan: 3 000 000 + 250 000 = 3 250 000."],
+            note: "Hafal pecahan juta asas: 1/2 = 500 000, 1/4 = 250 000, 3/4 = 750 000.",
+            vis: { t: "numCard", top: "Pecahan Juta", main: "3 ¼ juta", sub: "3 000 000 + ¼ juta" }
+          },
+          {
+            q: "Hitung: (45 − 9) ÷ 6 + 12 = ?",
+            a: "18", b: "55", ans: "A",
+            hint: "Selesaikan dalam kurungan dahulu, diikuti bahagi, akhir sekali tambah.",
+            steps: ["Kurungan dahulu: 45 − 9 = 36.", "Bahagi: 36 ÷ 6 = 6.", "Tambah: 6 + 12 = 18."],
+            note: "BODMAS: Kurungan sentiasa diselesaikan paling awal.",
+            vis: { t: "bodmas", expr: "(45 − 9) ÷ 6 + 12" }
+          },
+          {
+            q: "Berapakah hasil tolak 5 000 000 − 1.8 juta?",
+            a: "3 800 000", b: "3 200 000", ans: "B",
+            hint: "Tukar 1.8 juta kepada 1 800 000 terlebih dahulu.",
+            steps: ["1.8 juta = 1 800 000.", "Tolak: 5 000 000 − 1 800 000 = 3 200 000."],
+            note: "Samakan format nombor sebelum menolak atau menambah.",
+            vis: { t: "numCard", top: "Operasi Tolak Juta", main: "5 juta − 1.8 juta", sub: "Samakan unit" }
+          },
+          {
+            q: "Antara berikut, yang manakah nombor gubahan (bukan perdana)?",
+            a: "29", b: "27", ans: "B",
+            hint: "Cari nombor yang wujud dalam sifir 3 atau 9.",
+            steps: ["29 hanya boleh dibahagi 1 dan 29 (perdana).", "27 = 3 × 9 (lebih daripada 2 faktor).", "Maka 27 ialah nombor gubahan."],
+            note: "Nombor gubahan boleh dibahagi dengan nombor selain 1 dan dirinya.",
+            vis: { t: "compare", left: "29", right: "27", label: "Nombor Gubahan?" }
+          },
+          {
+            q: "Cari nilai x: 4 × x + 10 = 50.",
+            a: "10", b: "15", ans: "A",
+            hint: "Tolak 10 daripada 50 dahulu, kemudian bahagi dengan 4.",
+            steps: ["4 × x = 50 − 10 = 40.", "x = 40 ÷ 4 = 10.", "Semak: 4 × 10 + 10 = 50 ✔"],
+            note: "Gunakan operasi songsang untuk mencari nilai anu (x).",
+            vis: { t: "bodmas", expr: "4 × x + 10 = 50" }
+          },
+          {
+            q: "Sebuah kilang hasilkan 1/5 juta botol sebulan. Berapa botol dalam 3 bulan?",
+            a: "600 000", b: "500 000", ans: "A",
+            hint: "1/5 daripada 1 000 000 ialah 200 000.",
+            steps: ["1/5 × 1 000 000 = 200 000 botol sebulan.", "Untuk 3 bulan: 3 × 200 000 = 600 000 botol."],
+            note: "Cari nilai sebulan dahulu sebelum darab bilangan bulan.",
+            vis: { t: "numCard", top: "Penyelesaian Masalah", main: "⅕ juta × 3", sub: "3 bulan pengeluaran" }
+          }
+        ]
+      },
+      {
+        id: "pecahan",
+        title: "Pecahan, Perpuluhan & Peratus",
+        shortTitle: "Pecahan & Peratus",
+        emoji: "🥧",
+        grad: "linear-gradient(135deg, #ec4899 0%, #be185d 100%)",
+        color: "#ec4899",
+        formula: "Bahagi Pecahan: a/b ÷ c/d = a/b × d/c | % → Perpuluhan: ÷ 100 | Perpuluhan → %: × 100",
+        notes: [
+          "Untuk bahagi pecahan, tukar simbol ÷ kepada × dan terbalikkan pecahan kedua.",
+          "Tukar nombor bercampur kepada pecahan tak wajar sebelum darab atau bahagi.",
+          "Hafal tukaran pantas: 1/4 = 0.25 = 25%, 1/2 = 0.5 = 50%, 3/4 = 0.75 = 75%, 1/5 = 0.2 = 20%.",
+          "Untuk bahagi perpuluhan, darab 10 atau 100 kedua-dua nombor supaya pembahagi menjadi nombor bulat."
+        ],
+        questions: [
+          {
+            q: "Hitung: 3/4 ÷ 1/8 = ?",
+            a: "6", b: "3/32", ans: "A",
+            hint: "Tukar ÷ menjadi × dan songsangkan 1/8 menjadi 8/1.",
+            steps: ["3/4 ÷ 1/8 = 3/4 × 8/1.", "Darab pengangka & penyebut: 24/4.", "Ringkaskan: 24 ÷ 4 = 6."],
+            note: "Bahagi pecahan = darab dengan salingan.",
+            vis: { t: "fractionBar", num: 3, den: 4, label: "3/4 ÷ 1/8" }
+          },
+          {
+            q: "Tukarkan 3/5 kepada peratus.",
+            a: "35%", b: "60%", ans: "B",
+            hint: "Darabkan 3/5 dengan 100%.",
+            steps: ["(3/5) × 100% = 300% ÷ 5.", "Hasilnya ialah 60%."],
+            note: "Pecahan × 100% = Peratus.",
+            vis: { t: "fractionBar", num: 3, den: 5, label: "3/5 = ? %" }
+          },
+          {
+            q: "Hitung: 2.5 × 0.4 = ?",
+            a: "1.0", b: "10.0", ans: "A",
+            hint: "Darab seperti biasa (25 × 4), kemudian kira jumlah tempat perpuluhan.",
+            steps: ["25 × 4 = 100.", "Jumlah tempat perpuluhan: 1 + 1 = 2 tempat.", "Letak titik: 1.00 = 1.0."],
+            note: "Jumlahkan tempat perpuluhan kedua-dua nombor.",
+            vis: { t: "numCard", top: "Darab Perpuluhan", main: "2.5 × 0.4", sub: "2 tempat perpuluhan" }
+          },
+          {
+            q: "Berapakah 15% daripada 200?",
+            a: "30", b: "15", ans: "A",
+            hint: "15% bermaksud 15/100.",
+            steps: ["(15/100) × 200.", "Mansuhkan 100 dengan 200 menjadi 2.", "15 × 2 = 30."],
+            note: "'Daripada' dalam Matematik bermaksud darab (×).",
+            vis: { t: "pctMeter", pct: 15, label: "15% × 200" }
+          },
+          {
+            q: "Hitung: 5 1/2 ÷ 2 = ?",
+            a: "2 1/4", b: "2 3/4", ans: "B",
+            hint: "Tukarkan 5 1/2 kepada pecahan tak wajar 11/2 dahulu.",
+            steps: ["5 1/2 = 11/2.", "11/2 ÷ 2 = 11/2 × 1/2 = 11/4.", "Tukar ke nombor bercampur: 2 3/4."],
+            note: "Tukar nombor bercampur → pecahan tak wajar sebelum bahagi.",
+            vis: { t: "numCard", top: "Bahagi Pecahan", main: "5 ½ ÷ 2", sub: "11/2 × 1/2" }
+          },
+          {
+            q: "Tukarkan 0.08 kepada peratus.",
+            a: "8%", b: "80%", ans: "A",
+            hint: "Gerakkan titik perpuluhan 2 tempat ke kanan.",
+            steps: ["0.08 × 100%.", "Gerak titik 2 tempat ke kanan → 8%."],
+            note: "Perpuluhan × 100 = Peratus.",
+            vis: { t: "pctMeter", pct: 8, label: "0.08 → ? %" }
+          },
+          {
+            q: "Hitung: 4.8 ÷ 0.6 = ?",
+            a: "0.8", b: "8", ans: "B",
+            hint: "Darab 10 pada kedua-dua nombor supaya menjadi 48 ÷ 6.",
+            steps: ["4.8 × 10 = 48 dan 0.6 × 10 = 6.", "48 ÷ 6 = 8."],
+            note: "Hilangkan titik pada pembahagi sebelum membahagi.",
+            vis: { t: "numCard", top: "Bahagi Perpuluhan", main: "4.8 ÷ 0.6", sub: "= 48 ÷ 6" }
+          },
+          {
+            q: "Ali ada 40 biji guli. 25% daripadanya berwarna merah. Berapakah guli merah?",
+            a: "10", b: "15", ans: "A",
+            hint: "Ingat: 25% sama dengan 1/4.",
+            steps: ["25% = 1/4.", "1/4 × 40 = 40 ÷ 4 = 10 biji guli merah."],
+            note: "Menukar peratus lazim kepada pecahan mempercepatkan kiraan.",
+            vis: { t: "pctMeter", pct: 25, label: "25% daripada 40" }
+          },
+          {
+            q: "Hitung: 1 2/3 × 3/5 = ?",
+            a: "1", b: "5/6", ans: "A",
+            hint: "Tukar 1 2/3 menjadi 5/3.",
+            steps: ["1 2/3 = 5/3.", "5/3 × 3/5 = 15/15.", "15 ÷ 15 = 1."],
+            note: "Apabila pecahan didarab dengan salinannya, hasilnya sentiasa 1.",
+            vis: { t: "fractionBar", num: 3, den: 5, label: "1 ⅔ × ⅗" }
+          },
+          {
+            q: "Harga asal sebuah buku ialah RM50. Selepas naik 10%, berapakah harga baharunya?",
+            a: "RM60", b: "RM55", ans: "B",
+            hint: "Kira kenaikan 10% daripada RM50, kemudian tambah ke RM50.",
+            steps: ["10% × RM50 = RM5.", "Harga baharu = RM50 + RM5 = RM55."],
+            note: "Kenaikan peratus ditambah kepada nilai asal.",
+            vis: { t: "pctMeter", pct: 10, label: "RM50 + 10%" }
+          }
+        ]
+      },
+      {
+        id: "wang",
+        title: "Wang",
+        shortTitle: "Wang & Celik Kewangan",
+        emoji: "💰",
+        grad: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+        color: "#f59e0b",
+        formula: "Untung = Harga Jual − Harga Kos | % Untung = (Untung/Kos) × 100% | Harta Bersih = Aset − Liabiliti",
+        notes: [
+          "Diskaun dan rebat mengurangkan harga bayaran (potongan harga).",
+          "Faedah mudah / dividen ialah pulangan simpanan: (% ÷ 100) × Jumlah Simpanan.",
+          "Aset ialah harta bernilai (wang simpanan, rumah), manakala liabiliti ialah tanggungan/hutang (pinjaman).",
+          "Cukai perkhidmatan/jualan ditambah ke dalam jumlah bil."
+        ],
+        questions: [
+          {
+            q: "Kos sebuah beg ialah RM80. Dijual pada RM100. Berapakah peratus untung?",
+            a: "20%", b: "25%", ans: "B",
+            hint: "Bahagikan untung (RM20) dengan harga kos (RM80), bukan harga jual.",
+            steps: ["Untung = RM100 − RM80 = RM20.", "% untung = (20 ÷ 80) × 100%.", "1/4 × 100% = 25%."],
+            note: "Peratus untung sentiasa dikira berdasarkan Harga Kos.",
+            vis: { t: "moneyTag", title: "UNTUNG %", line1: "Kos RM80 → Jual RM100", badge: "+RM20" }
+          },
+          {
+            q: "Jam berharga RM120 diberi diskaun 20%. Berapakah harga selepas diskaun?",
+            a: "RM96", b: "RM100", ans: "A",
+            hint: "Cari 20% daripada RM120 dahulu, kemudian tolak.",
+            steps: ["Diskaun = (20/100) × RM120 = RM24.", "Harga selepas diskaun = RM120 − RM24 = RM96."],
+            note: "Harga bayar = Harga asal − Diskaun.",
+            vis: { t: "moneyTag", title: "DISKAUN", line1: "RM120", badge: "−20%" }
+          },
+          {
+            q: "Simpanan RM2 000 dengan faedah mudah 5% setahun. Berapakah faedah setahun?",
+            a: "RM50", b: "RM100", ans: "B",
+            hint: "5% bermaksud RM5 bagi setiap RM100 simpanan.",
+            steps: ["Faedah = (5/100) × RM2 000.", "5 × 20 = RM100 setahun."],
+            note: "Faedah mudah = Kadar faedah × Simpanan pokok.",
+            vis: { t: "moneyTag", title: "SIMPANAN", line1: "RM2 000", badge: "+5% / thn" }
+          },
+          {
+            q: "Bil makanan RM60 dikenakan cukai perkhidmatan 6%. Berapakah jumlah cukai?",
+            a: "RM3.60", b: "RM6.00", ans: "A",
+            hint: "Darabkan 6/100 dengan RM60.",
+            steps: ["(6/100) × RM60 = 360 ÷ 100 = RM3.60."],
+            note: "Cukai ialah nilai yang ditambah kepada bil asal.",
+            vis: { t: "moneyTag", title: "BIL & CUKAI", line1: "RM60", badge: "+6% SST" }
+          },
+          {
+            q: "Yang manakah contoh liabiliti (hutang)?",
+            a: "Pinjaman kereta", b: "Wang simpanan bank", ans: "A",
+            hint: "Liabiliti ialah duit yang kita wajib bayar balik kepada pihak lain.",
+            steps: ["Wang simpanan bank ialah Aset (harta milik kita).", "Pinjaman kereta ialah Liabiliti (hutang yang perlu dibayar)."],
+            note: "Aset = Harta | Liabiliti = Hutang.",
+            vis: { t: "compare", left: "Aset", right: "Liabiliti", label: "Kenal Pasti Hutang" }
+          },
+          {
+            q: "Kos 10 kotak susu ialah RM50. Semua dijual RM4.50 sekotak. Untung atau rugi?",
+            a: "Untung RM5", b: "Rugi RM5", ans: "B",
+            hint: "Cari jumlah jualan 10 × RM4.50 dan bandingkan dengan RM50.",
+            steps: ["Harga jual = 10 × RM4.50 = RM45.", "Bandingkan: RM45 < RM50 (Rugi).", "Rugi = RM50 − RM45 = RM5."],
+            note: "Jika Harga Jual kurang daripada Harga Kos, ia adalah Rugi.",
+            vis: { t: "moneyTag", title: "UNTUNG / RUGI", line1: "Kos RM50 | Jual RM45", badge: "−RM5" }
+          },
+          {
+            q: "Siti beli telefon RM1 000 dengan rebat RM150. Berapakah yang dibayar?",
+            a: "RM850", b: "RM950", ans: "A",
+            hint: "Rebat ialah potongan wang terus daripada harga asal.",
+            steps: ["Harga asal = RM1 000.", "Tolak rebat: RM1 000 − RM150 = RM850."],
+            note: "Rebat mengurangkan harga bayaran secara langsung.",
+            vis: { t: "moneyTag", title: "REBAT", line1: "RM1 000", badge: "−RM150" }
+          },
+          {
+            q: "Gaji RM3 000, belanja RM2 250. Berapakah baki simpanan sebulan?",
+            a: "RM850", b: "RM750", ans: "B",
+            hint: "Tolak perbelanjaan daripada gaji.",
+            steps: ["Simpanan = RM3 000 − RM2 250 = RM750."],
+            note: "Perancangan kewangan baik: Pendapatan − Belanja = Simpanan.",
+            vis: { t: "moneyTag", title: "BAJET BULANAN", line1: "RM3 000 − RM2 250", badge: "Baki?" }
+          },
+          {
+            q: "Ahmad ada aset RM15 000 dan liabiliti RM4 500. Berapakah harta bersihnya?",
+            a: "RM10 500", b: "RM19 500", ans: "A",
+            hint: "Harta bersih = Aset tolak Liabiliti.",
+            steps: ["RM15 000 − RM4 500 = RM10 500."],
+            note: "Tolak hutang (liabiliti) daripada jumlah harta (aset).",
+            vis: { t: "moneyTag", title: "HARTA BERSIH", line1: "RM15 000 − RM4 500", badge: "Aset−Hutang" }
+          },
+          {
+            q: "Harga 3 buah buku ialah RM45. Berapakah harga bagi 5 buah buku yang sama?",
+            a: "RM65", b: "RM75", ans: "B",
+            hint: "Cari harga 1 buku dahulu (RM45 ÷ 3).",
+            steps: ["Harga 1 buku = RM45 ÷ 3 = RM15.", "Harga 5 buku = 5 × RM15 = RM75."],
+            note: "Kaedah unitari: cari nilai 1 unit dahulu!",
+            vis: { t: "moneyTag", title: "KAEDAH UNITARI", line1: "3 buku = RM45", badge: "5 buku = ?" }
+          }
+        ]
+      },
+      {
+        id: "masa",
+        title: "Masa dan Waktu",
+        shortTitle: "Masa & Zon Masa",
+        emoji: "⏰",
+        grad: "linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%)",
+        color: "#0ea5e9",
+        formula: "1 jam = 60 minit | Malaysia = UTC+8 | Timur = lebih cepat (+) | Barat = lebih lewat (−)",
+        notes: [
+          "Tempoh masa = Waktu tamat − Waktu mula.",
+          "Sistem 24 jam: waktu p.m. (kecuali 12 p.m.) ditambah 12 jam (cth: 2:30 p.m. = Jam 1430).",
+          "Perbezaan zon masa: negara di timur lebih awal/cepat; negara di barat lebih lewat.",
+          "1 abad = 100 tahun, 1 dekad = 10 tahun, 1 alaf = 1 000 tahun."
+        ],
+        questions: [
+          {
+            q: "Jika di Malaysia (UTC+8) pukul 3:00 petang, apakah waktu di London (UTC+0)?",
+            a: "7:00 pagi", b: "11:00 malam", ans: "A",
+            hint: "London berada di sebelah barat Malaysia sejauh 8 jam (tolak 8 jam).",
+            steps: ["Beza zon masa = 8 − 0 = 8 jam.", "3:00 petang = 15:00.", "15:00 − 8 jam = 07:00 (7:00 pagi)."],
+            note: "Ke barat: tolak beza jam. Ke timur: tambah beza jam.",
+            vis: { t: "timezone", left: "London", lUtc: "UTC+0", right: "Malaysia", rUtc: "UTC+8 (3:00 p.m.)", diff: "−8 jam" }
+          },
+          {
+            q: "Tukarkan 2.25 jam kepada jam dan minit.",
+            a: "2 jam 25 minit", b: "2 jam 15 minit", ans: "B",
+            hint: "0.25 jam bukan 25 minit! Darabkan 0.25 dengan 60.",
+            steps: ["2 jam dikekalkan.", "0.25 × 60 minit = 15 minit.", "Jadi 2 jam 15 minit."],
+            note: "1 jam = 60 minit (bukan 100 minit!).",
+            vis: { t: "clock", h: 2, m: 15, label: "2.25 jam" }
+          },
+          {
+            q: "Bas bertolak pukul 08:40 dan tiba pukul 11:10. Berapakah tempoh perjalanan?",
+            a: "2 jam 30 minit", b: "3 jam 30 minit", ans: "A",
+            hint: "Kira secara berperingkat: 08:40 → 10:40 → 11:10.",
+            steps: ["08:40 ke 10:40 = 2 jam.", "10:40 ke 11:10 = 30 minit.", "Jumlah tempoh = 2 jam 30 minit."],
+            note: "Pinjam 1 jam = 60 minit apabila menolak minit.",
+            vis: { t: "clock", h: 8, m: 40, label: "08:40 → 11:10" }
+          },
+          {
+            q: "Tukarkan pukul 9:15 malam kepada sistem 24 jam.",
+            a: "Jam 0915", b: "Jam 2115", ans: "B",
+            hint: "Tambah 12 jam pada waktu malam (p.m.).",
+            steps: ["9 + 12 = 21.", "Minit kekal 15.", "Ditulis sebagai Jam 2115."],
+            note: "Sistem 24 jam menggunakan 4 digit tanpa a.m. / p.m.",
+            vis: { t: "clock", h: 9, m: 15, label: "9:15 malam" }
+          },
+          {
+            q: "Di Tokyo (UTC+9), waktu ialah 10:00 pagi. Apakah waktu di Kuala Lumpur (UTC+8)?",
+            a: "9:00 pagi", b: "11:00 pagi", ans: "A",
+            hint: "Kuala Lumpur lewat 1 jam berbanding Tokyo.",
+            steps: ["Beza zon masa = 9 − 8 = 1 jam.", "KL di barat Tokyo: 10:00 − 1 jam = 9:00 pagi."],
+            note: "UTC+8 lebih lewat 1 jam daripada UTC+9.",
+            vis: { t: "timezone", left: "KL", lUtc: "UTC+8", right: "Tokyo", rUtc: "UTC+9 (10:00 a.m.)", diff: "−1 jam" }
+          },
+          {
+            q: "Sebuah filem tamat 4:20 p.m. dan durasinya 1 jam 45 minit. Bilakah ia bermula?",
+            a: "2:35 p.m.", b: "3:35 p.m.", ans: "A",
+            hint: "Tolak 1 jam dahulu, kemudian tolak 45 minit.",
+            steps: ["16:20 − 1 jam = 15:20.", "15:20 − 20 minit = 15:00.", "15:00 − 25 minit = 14:35 (2:35 p.m.)."],
+            note: "Waktu mula = Waktu tamat − Tempoh masa.",
+            vis: { t: "clock", h: 4, m: 20, label: "Tamat 4:20 p.m." }
+          },
+          {
+            q: "3 abad 4 dekad bersamaan berapa tahun?",
+            a: "304 tahun", b: "340 tahun", ans: "B",
+            hint: "1 abad = 100 tahun; 1 dekad = 10 tahun.",
+            steps: ["3 abad = 3 × 100 = 300 tahun.", "4 dekad = 4 × 10 = 40 tahun.", "Jumlah = 340 tahun."],
+            note: "Hafal: 1 dekad = 10 tahun, 1 abad = 100 tahun.",
+            vis: { t: "numCard", top: "Unit Masa Panjang", main: "3 abad 4 dekad", sub: "1 abad = 100 thn" }
+          },
+          {
+            q: "Beza waktu antara Bandar X (UTC+2) dan Bandar Y (UTC+7) ialah:",
+            a: "5 jam", b: "9 jam", ans: "A",
+            hint: "Kedua-duanya tanda positif (+), jadi tolak sahaja.",
+            steps: ["7 − 2 = 5 jam.", "Bandar Y lebih cepat 5 jam."],
+            note: "Zon sama tanda: tolak nilainya untuk beza waktu.",
+            vis: { t: "timezone", left: "Bandar X", lUtc: "UTC+2", right: "Bandar Y", rUtc: "UTC+7", diff: "5 jam" }
+          },
+          {
+            q: "Kereta api tiba 1 1/2 jam selepas pukul 13:45. Apakah waktu ketibaannya?",
+            a: "14:15", b: "15:15", ans: "B",
+            hint: "1 1/2 jam = 1 jam 30 minit.",
+            steps: ["13:45 + 1 jam = 14:45.", "14:45 + 30 minit = 15:15."],
+            note: "Apabila minit melebihi 60, tukar 60 minit kepada 1 jam.",
+            vis: { t: "clock", h: 1, m: 45, label: "13:45 + 1½ jam" }
+          },
+          {
+            q: "Berapakah bilangan minit dalam 0.6 jam?",
+            a: "60 minit", b: "36 minit", ans: "B",
+            hint: "Darabkan 0.6 dengan 60 minit.",
+            steps: ["0.6 × 60 = 36 minit."],
+            note: "Tukaran jam ke minit: sentiasa darab 60.",
+            vis: { t: "numCard", top: "Tukar Unit Masa", main: "0.6 jam", sub: "× 60 minit" }
+          }
+        ]
+      },
+      {
+        id: "ukuran",
+        title: "Ukuran dan Sukatan",
+        shortTitle: "Panjang, Jisim & Cecair",
+        emoji: "📏",
+        grad: "linear-gradient(135deg, #10b981 0%, #047857 100%)",
+        color: "#10b981",
+        formula: "1 km = 1 000 m | 1 m = 100 cm | 1 cm = 10 mm | 1 kg = 1 000 g | 1 ℓ = 1 000 mℓ",
+        notes: [
+          "Tukar unit besar ke kecil: DARAB (×). Tukar unit kecil ke besar: BAHAGI (÷).",
+          "Samakan unit ukuran dahulu sebelum tambah, tolak, darab atau bahagi.",
+          "Ingat pecahan lazim: 1/2 kg = 500 g, 1/4 ℓ = 250 mℓ, 3/4 km = 750 m."
+        ],
+        questions: [
+          {
+            q: "Tukarkan 3.45 km kepada meter.",
+            a: "345 m", b: "3 450 m", ans: "B",
+            hint: "1 km = 1 000 m (gerak titik 3 tempat ke kanan).",
+            steps: ["3.45 × 1 000 = 3 450 m."],
+            note: "km → m: darab 1 000.",
+            vis: { t: "ruler", label: "3.45 km = ? m" }
+          },
+          {
+            q: "Jumlah jisim 4 paket gula sama berat ialah 2 kg. Berapa jisim sepaket dalam g?",
+            a: "500 g", b: "250 g", ans: "A",
+            hint: "Tukarkan 2 kg kepada 2 000 g dahulu.",
+            steps: ["2 kg = 2 000 g.", "2 000 g ÷ 4 = 500 g."],
+            note: "1 kg = 1 000 g.",
+            vis: { t: "scale", left: "4 paket", right: "2 kg" }
+          },
+          {
+            q: "Bekas berisi 2 1/2 ℓ air. 750 mℓ diminum. Berapakah baki air?",
+            a: "1 750 mℓ", b: "1 250 mℓ", ans: "A",
+            hint: "2 1/2 ℓ = 2 500 mℓ.",
+            steps: ["2 1/2 ℓ = 2 500 mℓ.", "2 500 mℓ − 750 mℓ = 1 750 mℓ."],
+            note: "Tukar liter kepada mililiter sebelum menolak.",
+            vis: { t: "beaker", fill: 0.7, label: "2.5 ℓ − 750 mℓ" }
+          },
+          {
+            q: "Riben 6.4 m dipotong kepada 8 bahagian sama panjang. Berapa panjang sebahagian (cm)?",
+            a: "800 cm", b: "80 cm", ans: "B",
+            hint: "6.4 m = 640 cm. Kemudian bahagi 8.",
+            steps: ["6.4 m × 100 = 640 cm.", "640 cm ÷ 8 = 80 cm."],
+            note: "1 m = 100 cm.",
+            vis: { t: "ruler", label: "6.4 m ÷ 8 (? cm)" }
+          },
+          {
+            q: "Hitung: 1 3/4 kg + 600 g = ?",
+            a: "2.35 kg", b: "2.15 kg", ans: "A",
+            hint: "1 3/4 kg = 1 750 g.",
+            steps: ["1 3/4 kg = 1 750 g.", "1 750 g + 600 g = 2 350 g.", "Tukar ke kg: 2 350 ÷ 1 000 = 2.35 kg."],
+            note: "g → kg: bahagi 1 000.",
+            vis: { t: "scale", left: "1¾ kg", right: "+ 600 g" }
+          },
+          {
+            q: "Jag mengandungi 1.2 ℓ jus. Berapa gelas 200 mℓ boleh diisi penuh?",
+            a: "5 gelas", b: "6 gelas", ans: "B",
+            hint: "1.2 ℓ = 1 200 mℓ.",
+            steps: ["1.2 ℓ = 1 200 mℓ.", "1 200 ÷ 200 = 6 gelas."],
+            note: "Bahagi jumlah isi padu dengan isi padu satu bekas.",
+            vis: { t: "beaker", fill: 0.6, label: "1.2 ℓ ÷ 200 mℓ" }
+          },
+          {
+            q: "Tukarkan 45 mm kepada sentimeter.",
+            a: "4.5 cm", b: "0.45 cm", ans: "A",
+            hint: "1 cm = 10 mm, jadi bahagi 10.",
+            steps: ["45 ÷ 10 = 4.5 cm."],
+            note: "mm → cm: bahagi 10.",
+            vis: { t: "ruler", label: "45 mm = ? cm" }
+          },
+          {
+            q: "Jarak rumah ke sekolah ialah 2 km 50 m. Jika pergi dan balik, berapa jumlah jarak?",
+            a: "4.05 km", b: "4.1 km", ans: "B",
+            hint: "2 km 50 m ialah 2 050 m (bukan 2.5 km!).",
+            steps: ["2 km 50 m = 2 050 m.", "Pergi dan balik: 2 × 2 050 m = 4 100 m.", "4 100 m = 4.1 km."],
+            note: "Hati-hati: 50 m = 0.05 km, jadi 2 km 50 m = 2.05 km.",
+            vis: { t: "ruler", label: "2.05 km × 2" }
+          },
+          {
+            q: "5 botol minyak berjumlah 7.5 ℓ. Berapakah isi padu sebotol dalam mℓ?",
+            a: "1 500 mℓ", b: "150 mℓ", ans: "A",
+            hint: "7.5 ℓ = 7 500 mℓ.",
+            steps: ["7.5 ℓ × 1 000 = 7 500 mℓ.", "7 500 ÷ 5 = 1 500 mℓ."],
+            note: "ℓ → mℓ: darab 1 000.",
+            vis: { t: "beaker", fill: 0.8, label: "7.5 ℓ ÷ 5 botol" }
+          },
+          {
+            q: "Berat Amin 38.4 kg. Adiknya kurang 6 200 g. Berapakah berat adiknya?",
+            a: "32.2 kg", b: "32.6 kg", ans: "A",
+            hint: "Tukar 6 200 g kepada 6.2 kg dahulu.",
+            steps: ["6 200 g = 6.2 kg.", "38.4 kg − 6.2 kg = 32.2 kg."],
+            note: "Sentiasa samakan unit kepada kg sebelum menolak.",
+            vis: { t: "scale", left: "38.4 kg", right: "− 6.2 kg" }
+          }
+        ]
+      },
+      {
+        id: "ruang",
+        title: "Ruang (Geometri & Sudut)",
+        shortTitle: "Ruang & Geometri",
+        emoji: "📐",
+        grad: "linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)",
+        color: "#8b5cf6",
+        formula: "Sudut Δ = 180° | Sudut □ = 360° | Luas Δ = ½ × tapak × tinggi | Isi Padu = p × l × t",
+        notes: [
+          "Perimeter ialah jumlah panjang semua sisi luar bentuk 2D.",
+          "Bulatan: Diameter = 2 × Jejari. Pusat bulatan berada tepat di tengah.",
+          "Kubus mempunyai 6 muka segi empat sama dan semua sisi sama panjang.",
+          "Jumlah sudut pedalaman poligon = (n − 2) × 180°, dengan n ialah bilangan sisi."
+        ],
+        questions: [
+          {
+            q: "Dua sudut dalam sebuah segi tiga ialah 50° dan 60°. Berapakah sudut ketiga?",
+            a: "70°", b: "80°", ans: "A",
+            hint: "Jumlah ketiga-tiga sudut segi tiga sentiasa 180°.",
+            steps: ["50° + 60° = 110°.", "180° − 110° = 70°."],
+            note: "Jumlah sudut pedalaman segi tiga = 180°.",
+            vis: { t: "triangleAngles", a: "50°", b: "60°", c: "?" }
+          },
+          {
+            q: "Perimeter sebuah segi empat sama ialah 36 cm. Berapakah luasnya?",
+            a: "81 cm²", b: "72 cm²", ans: "A",
+            hint: "Segi empat sama ada 4 sisi sama panjang (36 ÷ 4).",
+            steps: ["Panjang 1 sisi = 36 ÷ 4 = 9 cm.", "Luas = sisi × sisi = 9 × 9 = 81 cm²."],
+            note: "Cari panjang satu sisi dahulu daripada perimeter.",
+            vis: { t: "square", label: "P = 36 cm", side: "s = ?" }
+          },
+          {
+            q: "Isi padu kuboid berukuran 8 cm × 5 cm × 4 cm ialah:",
+            a: "120 cm³", b: "160 cm³", ans: "B",
+            hint: "Darabkan panjang × lebar × tinggi.",
+            steps: ["8 × 5 = 40.", "40 × 4 = 160 cm³."],
+            note: "Unit isi padu sentiasa padu (cm³ atau m³).",
+            vis: { t: "cuboid", l: "8 cm", w: "5 cm", h: "4 cm" }
+          },
+          {
+            q: "Jumlah sudut pedalaman bagi sebuah segi empat tepat ialah:",
+            a: "360°", b: "180°", ans: "A",
+            hint: "Segi empat tepat mempunyai 4 sudut tegak (90°).",
+            steps: ["4 × 90° = 360°."],
+            note: "Semua sisi empat mempunyai jumlah sudut 360°.",
+            vis: { t: "square", label: "4 × 90°", side: "Segi Empat" }
+          },
+          {
+            q: "Luas segi tiga dengan tapak 10 cm dan tinggi 6 cm ialah:",
+            a: "60 cm²", b: "30 cm²", ans: "B",
+            hint: "Jangan lupa darab ½ (bahagi 2)!",
+            steps: ["Luas = ½ × tapak × tinggi.", "½ × 10 × 6 = 30 cm²."],
+            note: "Luas segi tiga ialah separuh daripada luas segi empat tepat.",
+            vis: { t: "triangleArea", base: "10 cm", height: "6 cm" }
+          },
+          {
+            q: "Garis lurus dari pusat bulatan ke lilitan bulatan dipanggil:",
+            a: "Jejari", b: "Diameter", ans: "A",
+            hint: "Diameter merentasi seluruh bulatan; jejari hanya separuh.",
+            steps: ["Jejari menyambungkan pusat ke lilitan.", "Diameter menyambungkan lilitan ke lilitan melalui pusat."],
+            note: "Diameter = 2 × Jejari.",
+            vis: { t: "circle", mode: "radius", label: "Pusat → Lilitan" }
+          },
+          {
+            q: "Sebuah bulatan mempunyai jejari 7 cm. Berapakah diameternya?",
+            a: "14 cm", b: "21 cm", ans: "A",
+            hint: "Diameter ialah 2 kali ganda jejari.",
+            steps: ["Diameter = 2 × 7 cm = 14 cm."],
+            note: "r = 7 cm ⇒ d = 14 cm.",
+            vis: { t: "circle", mode: "diameter", label: "r = 7 cm, d = ?" }
+          },
+          {
+            q: "Satu sudut pedalaman bagi sebuah heksagon sekata ialah:",
+            a: "108°", b: "120°", ans: "B",
+            hint: "Heksagon ada 6 sisi. Jumlah sudut = (6−2) × 180° = 720°.",
+            steps: ["Jumlah sudut heksagon = 4 × 180° = 720°.", "1 sudut sekata = 720° ÷ 6 = 120°."],
+            note: "Pentagon sekata = 108°, Heksagon sekata = 120°.",
+            vis: { t: "hexagon", label: "6 sisi sekata" }
+          },
+          {
+            q: "Sebuah kubus mempunyai isi padu 64 cm³. Berapakah panjang setiap sisinya?",
+            a: "4 cm", b: "8 cm", ans: "A",
+            hint: "Cari nombor yang apabila didarab 3 kali menghasilkan 64.",
+            steps: ["Cuba 4 × 4 × 4 = 16 × 4 = 64.", "Jadi panjang sisi kubus ialah 4 cm."],
+            note: "Kubus: semua sisi (p, l, t) sama panjang.",
+            vis: { t: "cuboid", l: "s", w: "s", h: "64 cm³" }
+          },
+          {
+            q: "Berapakah paksi simetri bagi sebuah segi empat tepat (bukan sama)?",
+            a: "4", b: "2", ans: "B",
+            hint: "Lipatan pepenjuru segi empat tepat tidak bertindih tepat!",
+            steps: ["Hanya 1 paksi menegak dan 1 paksi melintang.", "Jumlah paksi simetri = 2."],
+            note: "Segi empat sama ada 4; segi empat tepat ada 2.",
+            vis: { t: "rectSym", label: "Paksi Simetri" }
+          }
+        ]
+      },
+      {
+        id: "koordinat",
+        title: "Koordinat, Nisbah & Kadaran",
+        shortTitle: "Koordinat & Nisbah",
+        emoji: "📍",
+        grad: "linear-gradient(135deg, #14b8a6 0%, #0f766e 100%)",
+        color: "#14b8a6",
+        formula: "Koordinat = (x, y) | x = Mengufuk | y = Mencancang | Asalan O = (0, 0)",
+        notes: [
+          "Baca koordinat paksi-x (mengufuk/kanan) dahulu, kemudian paksi-y (mencancang/atas).",
+          "Nisbah boleh dipermudahkan seperti pecahan dengan membahagi dengan FSTB.",
+          "Jika jumlah diberi dalam masalah nisbah, tambahkan bahagian nisbah dahulu.",
+          "Gunakan kaedah unitari (cari 1 unit) untuk menyelesaikan soalan kadaran."
+        ],
+        questions: [
+          {
+            q: "Titik A di (2, 3). Bergerak 4 unit ke kanan dan 1 unit ke atas. Koordinat baharu:",
+            a: "(6, 4)", b: "(3, 7)", ans: "A",
+            hint: "Kanan menambah nilai x; atas menambah nilai y.",
+            steps: ["x baharu = 2 + 4 = 6.", "y baharu = 3 + 1 = 4.", "Koordinat baharu = (6, 4)."],
+            note: "(x, y): kanan = +x, atas = +y.",
+            vis: { t: "coord", pts: [{x:2,y:3,l:"A"},{x:6,y:4,l:"A'"}], arrow: true }
+          },
+          {
+            q: "Nisbah guli biru kepada merah ialah 2 : 5. Jika ada 10 guli biru, berapa guli merah?",
+            a: "20", b: "25", ans: "B",
+            hint: "2 bahagian = 10, jadi 1 bahagian = 5.",
+            steps: ["1 bahagian = 10 ÷ 2 = 5.", "Guli merah = 5 × 5 = 25 biji."],
+            note: "Sentiasa cari nilai 1 bahagian terlebih dahulu.",
+            vis: { t: "ratioBar", a: 2, b: 5, lA: "Biru (10)", lB: "Merah (?)" }
+          },
+          {
+            q: "Jarak mengufuk antara titik P(1, 4) dan Q(7, 4) ialah:",
+            a: "6 unit", b: "4 unit", ans: "A",
+            hint: "Jarak mengufuk ialah beza nilai x.",
+            steps: ["x₁ = 1, x₂ = 7.", "Beza = 7 − 1 = 6 unit."],
+            note: "Mengufuk = paksi-x (kiri-kanan).",
+            vis: { t: "coord", pts: [{x:1,y:4,l:"P"},{x:7,y:4,l:"Q"}], line: true }
+          },
+          {
+            q: "Permudahkan nisbah 12 : 18 kepada bentuk termudah.",
+            a: "3 : 4", b: "2 : 3", ans: "B",
+            hint: "Bahagikan kedua-dua nombor dengan 6.",
+            steps: ["12 ÷ 6 = 2.", "18 ÷ 6 = 3.", "Nisbah termudah = 2 : 3."],
+            note: "Permudahkan nisbah dengan faktor sepunya terbesar (FSTB).",
+            vis: { t: "ratioBar", a: 2, b: 3, lA: "12 ÷ 6", lB: "18 ÷ 6" }
+          },
+          {
+            q: "Nisbah wang Ali kepada Abu ialah 3 : 2. Jumlah RM100. Berapakah wang Ali?",
+            a: "RM60", b: "RM40", ans: "A",
+            hint: "Jumlah bahagian = 3 + 2 = 5.",
+            steps: ["5 bahagian = RM100.", "1 bahagian = RM100 ÷ 5 = RM20.", "Wang Ali (3 bahagian) = 3 × RM20 = RM60."],
+            note: "Apabila diberi jumlah, bahagi dengan jumlah bahagian nisbah.",
+            vis: { t: "ratioBar", a: 3, b: 2, lA: "Ali (3)", lB: "Abu (2)" }
+          },
+          {
+            q: "Jarak mencancang dari asalan (0, 0) ke titik K(5, 8) ialah:",
+            a: "5 unit", b: "8 unit", ans: "B",
+            hint: "Jarak mencancang merujuk nilai y (atas-bawah).",
+            steps: ["Pada titik K(5, 8), nilai y = 8.", "Maka jarak mencancang = 8 − 0 = 8 unit."],
+            note: "Mencancang = paksi-y.",
+            vis: { t: "coord", pts: [{x:0,y:0,l:"O"},{x:5,y:8,l:"K"}], line: false }
+          },
+          {
+            q: "Kereta guna 5 ℓ petrol untuk 60 km. Berapa jarak bagi 8 ℓ petrol?",
+            a: "96 km", b: "80 km", ans: "A",
+            hint: "Cari jarak untuk 1 ℓ dahulu (60 ÷ 5).",
+            steps: ["1 ℓ = 60 ÷ 5 = 12 km.", "8 ℓ = 8 × 12 = 96 km."],
+            note: "Kaedah kadaran/unitari memudahkan kiraan.",
+            vis: { t: "numCard", top: "Kadaran Petrol", main: "5 ℓ → 60 km", sub: "8 ℓ → ? km" }
+          },
+          {
+            q: "Jarak mengufuk dari titik M(2, 1) ke titik N(2, 9) ialah:",
+            a: "8 unit", b: "0 unit", ans: "B",
+            hint: "Perhatikan nilai x kedua-dua titik (sama atau berbeza?).",
+            steps: ["Nilai x untuk M dan N sama-sama 2.", "Jarak mengufuk = 2 − 2 = 0 unit.", "(8 unit ialah jarak mencancang!)"],
+            note: "Jika nilai x sama, kedua-dua titik berada pada garis menegak yang sama.",
+            vis: { t: "coord", pts: [{x:2,y:1,l:"M"},{x:2,y:9,l:"N"}], line: true }
+          },
+          {
+            q: "Nisbah panjang kepada lebar papan ialah 4 : 1. Jika lebar 30 cm, berapa panjangnya?",
+            a: "120 cm", b: "90 cm", ans: "A",
+            hint: "1 bahagian = 30 cm. Panjang ialah 4 bahagian.",
+            steps: ["1 bahagian = 30 cm.", "Panjang = 4 × 30 cm = 120 cm."],
+            note: "Darab nilai 1 unit dengan nisbah yang dicari.",
+            vis: { t: "ratioBar", a: 4, b: 1, lA: "Panjang (?)", lB: "Lebar (30)" }
+          },
+          {
+            q: "Harga 4 batang pen ialah RM10. Berapakah harga 6 batang pen yang sama?",
+            a: "RM12", b: "RM15", ans: "B",
+            hint: "1 batang pen = RM10 ÷ 4 = RM2.50.",
+            steps: ["1 pen = RM10 ÷ 4 = RM2.50.", "6 pen = 6 × RM2.50 = RM15."],
+            note: "Cari harga 1 unit, kemudian darab 6.",
+            vis: { t: "moneyTag", title: "KADARAN", line1: "4 pen = RM10", badge: "6 pen = ?" }
+          }
+        ]
+      },
+      {
+        id: "data",
+        title: "Pengurusan Data & Kebolehjadian",
+        shortTitle: "Data & Kebolehjadian",
+        emoji: "📊",
+        grad: "linear-gradient(135deg, #f43f5e 0%, #be123c 100%)",
+        color: "#f43f5e",
+        formula: "Carta Pai: 100% = 360° | Min = Jumlah ÷ Bilangan | Mod = Paling Kerap Muncul",
+        notes: [
+          "Kebolehjadian ada 5 tahap: Mustahil, Kecil kemungkinan, Sama kemungkinan, Besar kemungkinan, Pasti.",
+          "Sudut sektor carta pai = (Peratus ÷ 100) × 360°.",
+          "Peluang 50% (sama banyak) = Sama kemungkinan.",
+          "Tiada jaminan bukan 'Pasti' selagi masih ada peluang lain walaupun kecil!"
+        ],
+        questions: [
+          {
+            q: "Carta pai menunjukkan 25% suka epal. Berapakah sudut sektor bagi epal?",
+            a: "90°", b: "25°", ans: "A",
+            hint: "25% = 1/4 daripada satu bulatan penuh (360°).",
+            steps: ["(25/100) × 360° = 1/4 × 360°.", "360° ÷ 4 = 90°."],
+            note: "Bulatan penuh carta pai sentiasa 360°.",
+            vis: { t: "pie", pct: 25, label: "25% = ?°" }
+          },
+          {
+            q: "Apakah kebolehjadian mendapat nombor 7 apabila membaling dadu biasa (1–6)?",
+            a: "Kecil kemungkinan", b: "Mustahil", ans: "B",
+            hint: "Adakah nombor 7 wujud pada muka dadu biasa?",
+            steps: ["Dadu biasa hanya ada muka 1, 2, 3, 4, 5, 6.", "Nombor 7 tidak wujud, maka Mustahil berlaku."],
+            note: "Peristiwa yang tidak mungkin berlaku = Mustahil.",
+            vis: { t: "dice", face: 6, label: "Dapat 7?" }
+          },
+          {
+            q: "Ada 5 bola merah dan 5 bola biru dalam beg. Kebolehjadian pilih bola merah ialah:",
+            a: "Sama kemungkinan", b: "Besar kemungkinan", ans: "A",
+            hint: "Bandingkan bilangan bola merah dan biru.",
+            steps: ["Merah = 5, Biru = 5 (sama banyak).", "Peluangnya ialah 50% → Sama kemungkinan."],
+            note: "Bilangan sama banyak = Sama kemungkinan.",
+            vis: { t: "marbles", c1: "#ef4444", n1: 5, c2: "#3b82f6", n2: 5 }
+          },
+          {
+            q: "Carta pai ada 40 murid. 10% berjalan kaki ke sekolah. Berapa murid berjalan kaki?",
+            a: "10 orang", b: "4 orang", ans: "B",
+            hint: "Cari 10% daripada 40 orang murid.",
+            steps: ["(10/100) × 40 = 400 ÷ 100 = 4 orang murid."],
+            note: "10% bersamaan dengan membahagi nilai dengan 10.",
+            vis: { t: "pie", pct: 10, label: "10% × 40 murid" }
+          },
+          {
+            q: "Beg ada 9 guli kuning dan 1 guli hijau. Kebolehjadian pilih guli kuning ialah:",
+            a: "Besar kemungkinan", b: "Pasti", ans: "A",
+            hint: "Masih ada 1 guli hijau, jadi bolehkah kita kata 'Pasti'?",
+            steps: ["9 daripada 10 ialah kuning (sangat tinggi).", "Namun masih ada 1 hijau, jadi bukan Pasti.", "Jawapannya: Besar kemungkinan."],
+            note: "Pasti hanya jika SEMUA guli berwarna kuning (100%).",
+            vis: { t: "marbles", c1: "#eab308", n1: 9, c2: "#22c55e", n2: 1 }
+          },
+          {
+            q: "Cari mod bagi set data: 4, 7, 5, 7, 8, 7, 4.",
+            a: "4", b: "7", ans: "B",
+            hint: "Mod ialah nombor yang paling kerap muncul.",
+            steps: ["4 muncul 2 kali.", "7 muncul 3 kali.", "5 dan 8 muncul 1 kali.", "Maka Mod = 7."],
+            note: "Mod = data dengan kekerapan paling tinggi.",
+            vis: { t: "dataPills", vals: [4, 7, 5, 7, 8, 7, 4], label: "Cari Mod" }
+          },
+          {
+            q: "Hitung min (purata) bagi nombor: 10, 20, 30, 40.",
+            a: "25", b: "30", ans: "A",
+            hint: "Tambah semua nombor, kemudian bahagi 4.",
+            steps: ["Jumlah = 10 + 20 + 30 + 40 = 100.", "Bilangan data = 4.", "Min = 100 ÷ 4 = 25."],
+            note: "Min = Jumlah nilai data ÷ Bilangan data.",
+            vis: { t: "dataPills", vals: [10, 20, 30, 40], label: "Cari Min" }
+          },
+          {
+            q: "Apakah kebolehjadian matahari terbit dari timur esok?",
+            a: "Besar kemungkinan", b: "Pasti", ans: "B",
+            hint: "Ini ialah fakta alam yang sentiasa berlaku setiap hari.",
+            steps: ["Matahari sentiasa terbit dari arah timur.", "Maka kebolehjadiannya ialah Pasti."],
+            note: "Peristiwa yang sentiasa benar berlaku dikelaskan sebagai Pasti.",
+            vis: { t: "numCard", top: "Kebolehjadian", main: "☀️ Terbit Timur", sub: "Fakta alam tetap" }
+          },
+          {
+            q: "Sudut sektor bola sepak dalam carta pai ialah 180°. Ini bersamaan berapa peratus?",
+            a: "50%", b: "45%", ans: "A",
+            hint: "180° ialah separuh daripada 360°.",
+            steps: ["(180° ÷ 360°) × 100% = ½ × 100% = 50%."],
+            note: "180° = separuh bulatan = 50%.",
+            vis: { t: "pie", pct: 50, label: "180° = ? %" }
+          },
+          {
+            q: "Kotak ada 1 kad merah, 4 kad hijau dan 5 kad biru. Kebolehjadian dapat kad merah ialah:",
+            a: "Sama kemungkinan", b: "Kecil kemungkinan", ans: "B",
+            hint: "Hanya 1 daripada 10 kad berwarna merah.",
+            steps: ["Jumlah kad = 1 + 4 + 5 = 10.", "Merah hanya 1/10 (10%).", "Maka ia Kecil kemungkinan berlaku."],
+            note: "Peluang rendah tetapi bukan sifar = Kecil kemungkinan.",
+            vis: { t: "marbles", c1: "#ef4444", n1: 1, c2: "#3b82f6", n2: 9 }
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       3. KEADAAN APLIKASI (STATE) & SIMPANAN LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = "kuiz_3d_matematik_t6_v1";
+    let progress = loadProgress();
+    let currentView = "home";
+    let topicCarouselIndex = 0;
+    let activeTopicId = topics[0].id;
+    let activeQIndex = 0;
+    let flippedMap = {}; // { "topicId_qIndex": boolean }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {};
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    function getAnswer(topicId, qIdx) {
+      return (progress[topicId] && progress[topicId][qIdx]) || null;
+    }
+
+    function setAnswer(topicId, qIdx, chosen, isCorrect) {
+      if (!progress[topicId]) progress[topicId] = {};
+      progress[topicId][qIdx] = { chosen, correct: isCorrect };
+      saveProgress();
+    }
+
+    function getTopicStats(topicId) {
+      const t = topics.find(x => x.id === topicId);
+      const total = t ? t.questions.length : 10;
+      let correct = 0, wrong = 0;
+      for (let i = 0; i < total; i++) {
+        const a = getAnswer(topicId, i);
+        if (a) {
+          if (a.correct) correct++;
+          else wrong++;
+        }
+      }
+      return { correct, wrong, left: total - correct - wrong, total, answered: correct + wrong };
+    }
+
+    function getOverallStats() {
+      let correct = 0, wrong = 0, total = 0;
+      topics.forEach(t => {
+        const s = getTopicStats(t.id);
+        correct += s.correct;
+        wrong += s.wrong;
+        total += s.total;
+      });
+      return { correct, wrong, left: total - correct - wrong, total, answered: correct + wrong };
+    }
+
+    /* =====================================================================
+       4. PENJANA GRAFIK SVG DINAMIK UNTUK SETIAP SOALAN
+       ===================================================================== */
+    function renderVisualSVG(vis, accent) {
+      if (!vis) return "";
+      const c = accent || "#6366f1";
+
+      switch (vis.t) {
+        case "numCard":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="24" y="14" width="272" height="102" rx="20" fill="#ffffff" stroke="${c}" stroke-width="3"/>
+              <rect x="24" y="14" width="272" height="28" rx="14" fill="${c}"/>
+              <rect x="24" y="28" width="272" height="14" fill="${c}"/>
+              <text x="160" y="33" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${vis.top}</text>
+              <text x="160" y="76" text-anchor="middle" font-size="27" font-weight="900" fill="#0f172a">${vis.main}</text>
+              <text x="160" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">${vis.sub}</text>
+            </svg>`;
+
+        case "bodmas":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="16" y="12" width="288" height="32" rx="16" fill="#e0e7ff"/>
+              <text x="160" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#3730a3">TERTIB:  ( )  →  ×  ÷  →  +  −</text>
+              <rect x="26" y="54" width="268" height="62" rx="18" fill="#ffffff" stroke="${c}" stroke-width="3"/>
+              <text x="160" y="94" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">${vis.expr}</text>
+            </svg>`;
+
+        case "compare":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">${vis.label}</text>
+              <rect x="24" y="38" width="114" height="72" rx="18" fill="#eef2ff" stroke="${c}" stroke-width="3"/>
+              <text x="81" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">${vis.left}</text>
+              <circle cx="160" cy="74" r="18" fill="#0f172a"/>
+              <text x="160" y="79" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">VS</text>
+              <rect x="182" y="38" width="114" height="72" rx="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+              <text x="239" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">${vis.right}</text>
+            </svg>`;
+
+        case "fractionBar": {
+          const w = 240, h = 44, x0 = 40, y0 = 48;
+          const sw = w / vis.den;
+          let rects = "";
+          for (let i = 0; i < vis.den; i++) {
+            rects += `<rect x="${x0 + i * sw}" y="${y0}" width="${sw}" height="${h}" fill="${i < vis.num ? c : '#e2e8f0'}" stroke="#ffffff" stroke-width="2.5"/>`;
+          }
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="30" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${vis.label}</text>
+              <rect x="${x0 - 2}" y="${y0 - 2}" width="${w + 4}" height="${h + 4}" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+              ${rects}
+              <text x="160" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${vis.num} daripada ${vis.den} bahagian berlorek</text>
+            </svg>`;
+        }
+
+        case "pctMeter": {
+          const fillW = Math.max(12, (vis.pct / 100) * 240);
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="36" text-anchor="middle" font-size="19" font-weight="900" fill="#0f172a">${vis.label}</text>
+              <rect x="40" y="54" width="240" height="34" rx="17" fill="#e2e8f0"/>
+              <rect x="40" y="54" width="${fillW}" height="34" rx="17" fill="${c}"/>
+              <text x="44" y="110" font-size="12" font-weight="700" fill="#64748b">0%</text>
+              <text x="160" y="110" text-anchor="middle" font-size="13" font-weight="900" fill="${c}">${vis.pct}%</text>
+              <text x="276" y="110" text-anchor="end" font-size="12" font-weight="700" fill="#64748b">100%</text>
+            </svg>`;
+        }
+
+        case "moneyTag":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="26" y="18" width="268" height="94" rx="20" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
+              <circle cx="66" cy="65" r="24" fill="#fbbf24" stroke="#d97706" stroke-width="3"/>
+              <text x="66" y="71" text-anchor="middle" font-size="15" font-weight="900" fill="#78350f">RM</text>
+              <text x="106" y="45" font-size="12" font-weight="800" fill="#b45309">${vis.title}</text>
+              <text x="106" y="71" font-size="16" font-weight="900" fill="#0f172a">${vis.line1}</text>
+              <rect x="106" y="80" width="108" height="22" rx="11" fill="#d97706"/>
+              <text x="160" y="95" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${vis.badge}</text>
+            </svg>`;
+
+        case "clock": {
+          const minAng = vis.m * 6;
+          const hrAng = (vis.h % 12) * 30 + vis.m * 0.5;
+          let ticks = "";
+          for (let i = 0; i < 12; i++) {
+            const a = (i * 30 * Math.PI) / 180;
+            ticks += `<line x1="${90 + 39 * Math.sin(a)}" y1="${66 - 39 * Math.cos(a)}" x2="${90 + 44 * Math.sin(a)}" y2="${66 - 44 * Math.cos(a)}" stroke="#64748b" stroke-width="2"/>`;
+          }
+          return `
+            <svg viewBox="0 0 320 132" width="320" height="132" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="66" r="50" fill="#ffffff" stroke="${c}" stroke-width="4.5"/>
+              ${ticks}
+              <line x1="90" y1="66" x2="${90 + 24 * Math.sin(hrAng * Math.PI / 180)}" y2="${66 - 24 * Math.cos(hrAng * Math.PI / 180)}" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <line x1="90" y1="66" x2="${90 + 35 * Math.sin(minAng * Math.PI / 180)}" y2="${66 - 35 * Math.cos(minAng * Math.PI / 180)}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="90" cy="66" r="4.5" fill="#0f172a"/>
+              <rect x="160" y="38" width="140" height="56" rx="16" fill="#e0f2fe" stroke="${c}" stroke-width="2"/>
+              <text x="230" y="72" text-anchor="middle" font-size="14" font-weight="900" fill="#0c4a6e">${vis.label}</text>
+            </svg>`;
+        }
+
+        case "timezone":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <path d="M72 48 Q160 6 248 48" fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="6 5"/>
+              <rect x="128" y="16" width="64" height="22" rx="11" fill="${c}"/>
+              <text x="160" y="31" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${vis.diff}</text>
+              <rect x="16" y="50" width="124" height="62" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+              <text x="78" y="75" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${vis.left}</text>
+              <text x="78" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">${vis.lUtc}</text>
+              <rect x="180" y="50" width="124" height="62" rx="16" fill="#e0f2fe" stroke="${c}" stroke-width="2.5"/>
+              <text x="242" y="75" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">${vis.right}</text>
+              <text x="242" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">${vis.rUtc}</text>
+            </svg>`;
+
+        case "ruler": {
+          let marks = "";
+          for (let i = 0; i <= 20; i++) {
+            const h = i % 5 === 0 ? 18 : 10;
+            marks += `<line x1="${34 + i * 12.6}" y1="62" x2="${34 + i * 12.6}" y2="${62 + h}" stroke="#065f46" stroke-width="2"/>`;
+          }
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="38" text-anchor="middle" font-size="19" font-weight="900" fill="#0f172a">${vis.label}</text>
+              <rect x="24" y="60" width="272" height="44" rx="10" fill="#d1fae5" stroke="#10b981" stroke-width="3"/>
+              ${marks}
+            </svg>`;
+        }
+
+        case "scale":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,92 140,118 180,118" fill="#0f766e"/>
+              <line x1="66" y1="62" x2="254" y2="62" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+              <rect x="30" y="26" width="98" height="36" rx="12" fill="#d1fae5" stroke="#10b981" stroke-width="2.5"/>
+              <text x="79" y="49" text-anchor="middle" font-size="14" font-weight="900" fill="#065f46">${vis.left}</text>
+              <rect x="192" y="26" width="98" height="36" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="241" y="49" text-anchor="middle" font-size="14" font-weight="900" fill="#92400e">${vis.right}</text>
+              <circle cx="160" cy="62" r="8" fill="#10b981"/>
+              <line x1="160" y1="62" x2="160" y2="92" stroke="#0f172a" stroke-width="5"/>
+            </svg>`;
+
+        case "beaker": {
+          const fh = Math.round(74 * vis.fill);
+          const fy = 104 - fh;
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="52" y="24" width="66" height="86" rx="10" fill="#f1f5f9" stroke="#334155" stroke-width="3"/>
+              <rect x="55" y="${fy}" width="60" height="${fh}" rx="6" fill="#38bdf8" fill-opacity="0.78"/>
+              <line x1="52" y1="48" x2="72" y2="48" stroke="#0f172a" stroke-width="2"/>
+              <line x1="52" y1="74" x2="72" y2="74" stroke="#0f172a" stroke-width="2"/>
+              <rect x="144" y="40" width="152" height="54" rx="16" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+              <text x="220" y="73" text-anchor="middle" font-size="15" font-weight="900" fill="#065f46">${vis.label}</text>
+            </svg>`;
+        }
+
+        case "triangleAngles":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,16 68,112 252,112" fill="#ede9fe" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>
+              <text x="160" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#be123c">${vis.c}</text>
+              <text x="98" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">${vis.a}</text>
+              <text x="222" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="#312e81">${vis.b}</text>
+            </svg>`;
+
+        case "triangleArea":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,18 68,104 252,104" fill="#ede9fe" stroke="${c}" stroke-width="3.5" stroke-linejoin="round"/>
+              <line x1="160" y1="18" x2="160" y2="104" stroke="#be123c" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <text x="172" y="70" font-size="13" font-weight="800" fill="#be123c">${vis.height}</text>
+              <text x="160" y="124" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">Tapak = ${vis.base}</text>
+            </svg>`;
+
+        case "square":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="112" y="16" width="96" height="96" rx="8" fill="#ede9fe" stroke="${c}" stroke-width="4"/>
+              <rect x="112" y="16" width="16" height="16" fill="none" stroke="${c}" stroke-width="2"/>
+              <rect x="192" y="16" width="16" height="16" fill="none" stroke="${c}" stroke-width="2"/>
+              <rect x="112" y="96" width="16" height="16" fill="none" stroke="${c}" stroke-width="2"/>
+              <rect x="192" y="96" width="16" height="16" fill="none" stroke="${c}" stroke-width="2"/>
+              <text x="160" y="64" text-anchor="middle" font-size="14" font-weight="900" fill="#312e81">${vis.label}</text>
+              <text x="160" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">${vis.side}</text>
+            </svg>`;
+
+        case "rectSym":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="76" y="24" width="168" height="82" rx="6" fill="#ede9fe" stroke="${c}" stroke-width="3.5"/>
+              <line x1="160" y1="12" x2="160" y2="118" stroke="#be123c" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <line x1="60" y1="65" x2="260" y2="65" stroke="#be123c" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <text x="160" y="126" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">${vis.label}</text>
+            </svg>`;
+
+        case "cuboid":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="94,44 196,44 234,20 132,20" fill="#ddd6fe" stroke="${c}" stroke-width="2.5"/>
+              <rect x="94" y="44" width="102" height="60" fill="#ede9fe" stroke="${c}" stroke-width="2.5"/>
+              <polygon points="196,44 234,20 234,80 196,104" fill="#c4b5fd" stroke="${c}" stroke-width="2.5"/>
+              <text x="145" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${vis.l}</text>
+              <text x="234" y="106" text-anchor="start" font-size="12" font-weight="800" fill="#5b21b6">${vis.w}</text>
+              <text x="84" y="79" text-anchor="end" font-size="13" font-weight="800" fill="#0f172a">${vis.h}</text>
+            </svg>`;
+
+        case "circle":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="118" cy="65" r="46" fill="#ede9fe" stroke="${c}" stroke-width="3.5"/>
+              <circle cx="118" cy="65" r="4.5" fill="#0f172a"/>
+              ${vis.mode === "radius"
+                ? `<line x1="118" y1="65" x2="164" y2="65" stroke="#be123c" stroke-width="3.5"/>`
+                : `<line x1="72" y1="65" x2="164" y2="65" stroke="#be123c" stroke-width="3.5"/>`
+              }
+              <rect x="182" y="42" width="122" height="46" rx="14" fill="#ffffff" stroke="${c}" stroke-width="2"/>
+              <text x="243" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">${vis.label}</text>
+            </svg>`;
+
+        case "hexagon":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,16 206,40 206,88 160,112 114,88 114,40" fill="#ede9fe" stroke="${c}" stroke-width="3.5"/>
+              <text x="160" y="69" text-anchor="middle" font-size="13" font-weight="900" fill="#312e81">${vis.label}</text>
+            </svg>`;
+
+        case "coord": {
+          const x0 = 96, y0 = 110, step = 13;
+          let grid = "";
+          for (let i = 0; i <= 9; i++) {
+            grid += `<line x1="${x0 + i * step}" y1="${y0}" x2="${x0 + i * step}" y2="${y0 - 9 * step + 16}" stroke="#e2e8f0" stroke-width="1"/>`;
+            grid += `<line x1="${x0}" y1="${y0 - i * 11}" x2="${x0 + 9 * step}" y2="${y0 - i * 11}" stroke="#e2e8f0" stroke-width="1"/>`;
+          }
+          const ptsSvg = vis.pts.map((p, idx) => {
+            const px = x0 + p.x * step;
+            const py = y0 - p.y * 11;
+            return `<circle cx="${px}" cy="${py}" r="5.5" fill="${idx === 0 ? c : '#f43f5e'}"/>
+                    <text x="${px + 8}" y="${py - 5}" font-size="11" font-weight="900" fill="#0f172a">${p.l}(${p.x},${p.y})</text>`;
+          }).join("");
+          let lineSvg = "";
+          if (vis.pts.length === 2 && (vis.line || vis.arrow)) {
+            const p1 = vis.pts[0], p2 = vis.pts[1];
+            lineSvg = `<line x1="${x0 + p1.x * step}" y1="${y0 - p1.y * 11}" x2="${x0 + p2.x * step}" y2="${y0 - p2.y * 11}" stroke="#f43f5e" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+          }
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              ${grid}
+              <line x1="${x0}" y1="${y0}" x2="${x0 + 9 * step + 10}" y2="${y0}" stroke="#0f172a" stroke-width="2"/>
+              <line x1="${x0}" y1="${y0}" x2="${x0}" y2="10" stroke="#0f172a" stroke-width="2"/>
+              <text x="${x0 + 9 * step + 15}" y="${y0 + 4}" font-size="11" font-weight="800" fill="#0f172a">x</text>
+              <text x="${x0 - 4}" y="9" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">y</text>
+              ${lineSvg}
+              ${ptsSvg}
+            </svg>`;
+        }
+
+        case "ratioBar": {
+          const tot = vis.a + vis.b;
+          const wa = (vis.a / tot) * 240;
+          const wb = (vis.b / tot) * 240;
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="34" text-anchor="middle" font-size="19" font-weight="900" fill="#0f172a">${vis.a} : ${vis.b}</text>
+              <rect x="40" y="50" width="${wa}" height="38" rx="8" fill="${c}"/>
+              <rect x="${40 + wa + 2}" y="50" width="${wb - 2}" height="38" rx="8" fill="#f59e0b"/>
+              <text x="${40 + wa / 2}" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#0f766e">${vis.lA}</text>
+              <text x="${40 + wa + wb / 2}" y="109" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">${vis.lB}</text>
+            </svg>`;
+        }
+
+        case "pie": {
+          const r = 42, circ = 2 * Math.PI * r;
+          const dash = (vis.pct / 100) * circ;
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="105" cy="65" r="${r}" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="105" cy="65" r="${r / 2}" fill="none" stroke="${c}" stroke-width="${r}" stroke-dasharray="${(vis.pct / 100) * Math.PI * r} ${Math.PI * r}" transform="rotate(-90 105 65)"/>
+              <circle cx="105" cy="65" r="${r}" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <rect x="170" y="40" width="128" height="50" rx="14" fill="#ffe4e6" stroke="${c}" stroke-width="2"/>
+              <text x="234" y="71" text-anchor="middle" font-size="15" font-weight="900" fill="#9f1239">${vis.label}</text>
+            </svg>`;
+        }
+
+        case "dice":
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="76" y="25" width="78" height="78" rx="16" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+              <circle cx="98" cy="46" r="6" fill="#f43f5e"/><circle cx="132" cy="46" r="6" fill="#f43f5e"/>
+              <circle cx="98" cy="64" r="6" fill="#f43f5e"/><circle cx="132" cy="64" r="6" fill="#f43f5e"/>
+              <circle cx="98" cy="82" r="6" fill="#f43f5e"/><circle cx="132" cy="82" r="6" fill="#f43f5e"/>
+              <rect x="174" y="42" width="110" height="44" rx="14" fill="#ffe4e6" stroke="#f43f5e" stroke-width="2"/>
+              <text x="229" y="70" text-anchor="middle" font-size="16" font-weight="900" fill="#9f1239">${vis.label}</text>
+            </svg>`;
+
+        case "marbles": {
+          let balls = "";
+          const total = vis.n1 + vis.n2;
+          for (let i = 0; i < total; i++) {
+            const col = i % 5;
+            const row = Math.floor(i / 5);
+            const color = i < vis.n1 ? vis.c1 : vis.c2;
+            balls += `<circle cx="${86 + col * 36}" cy="${row === 0 ? 50 : 88}" r="14" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>`;
+          }
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <rect x="52" y="20" width="216" height="94" rx="22" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+              ${balls}
+            </svg>`;
+        }
+
+        case "dataPills": {
+          const w = 36;
+          const startX = 160 - (vis.vals.length * (w + 6)) / 2;
+          const pills = vis.vals.map((v, i) => `
+            <rect x="${startX + i * (w + 6)}" y="52" width="${w}" height="40" rx="11" fill="#ffffff" stroke="${c}" stroke-width="2.5"/>
+            <text x="${startX + i * (w + 6) + w / 2}" y="77" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">${v}</text>
+          `).join("");
+          return `
+            <svg viewBox="0 0 320 130" width="320" height="130" xmlns="http://www.w3.org/2000/svg">
+              <text x="160" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#334155">${vis.label}</text>
+              ${pills}
+            </svg>`;
+        }
+
+        default:
+          return "";
+      }
+    }
+
+    /* =====================================================================
+       5. PENJANA GRAF DONAT SVG (BETUL / SALAH / BELUM)
+       ===================================================================== */
+    function renderDonutSVG({ correct, wrong, total, size = 128, stroke = 16, centerLabel = "Skor" }) {
+      const r = (size - stroke) / 2;
+      const circ = 2 * Math.PI * r;
+      const cLen = total > 0 ? (correct / total) * circ : 0;
+      const wLen = total > 0 ? (wrong / total) * circ : 0;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const cx = size / 2;
+      const cy = size / 2;
+
+      return `
+        <div class="donut-wrap" style="width:${size}px;height:${size}px;">
+          <svg class="donut-svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+            <circle class="donut-track" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${stroke}"></circle>
+            ${cLen > 0 ? `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" stroke="#10b981" stroke-width="${stroke}" stroke-dasharray="${cLen} ${circ}" stroke-dashoffset="0"></circle>` : ""}
+            ${wLen > 0 ? `<circle class="donut-seg" cx="${cx}" cy="${cy}" r="${r}" stroke="#f43f5e" stroke-width="${stroke}" stroke-dasharray="${wLen} ${circ}" stroke-dashoffset="${-cLen}"></circle>` : ""}
+          </svg>
+          <div class="donut-center">
+            <span class="donut-pct" style="font-size:${Math.round(size * 0.2)}px;">${pct}%</span>
+            <span class="donut-lbl">${centerLabel}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =====================================================================
+       6. KONFETI KANVAS (APABILA TAMAT 10 SOALAN)
+       ===================================================================== */
+    function launchConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#10b981", "#6366f1", "#f59e0b", "#ec4899", "#0ea5e9", "#facc15"];
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 7 + Math.random() * 7,
+        h: 6 + Math.random() * 10,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 3.2 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.2,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.vy += 0.06;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* =====================================================================
+       7. PENUKARAN PAPARAN & KEMAS KINI UI GLOBAL
+       ===================================================================== */
+    function switchView(view) {
+      SoundFX.click();
+      currentView = view;
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + view).classList.add("active");
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === view);
+      });
+      if (view === "home") {
+        renderHome();
+      } else if (view === "quiz") {
+        buildFlashCarousel();
+        updateQuizUI();
+      } else if (view === "notes") {
+        renderNotesView();
+      } else if (view === "stats") {
+        renderStatsView();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeaderStats() {
+      const o = getOverallStats();
+      document.getElementById("hdr-correct").textContent = o.correct;
+      document.getElementById("hdr-wrong").textContent = o.wrong;
+      document.getElementById("hdr-progress").textContent = `${o.answered}/${o.total}`;
+    }
+
+    function toggleSound() {
+      const on = SoundFX.toggle();
+      const btn = document.getElementById("btn-sound");
+      btn.classList.toggle("active", on);
+      btn.innerHTML = on ? "🔊 <span>Audio</span>" : "🔇 <span>Senyap</span>";
+    }
+
+    /* =====================================================================
+       8. LAMAN UTAMA: KAROUSEL 3D TOPIK & GRID PANTAS
+       ===================================================================== */
+    function getTopicRadius() {
+      const w = window.innerWidth;
+      if (w < 460) return 300;
+      if (w < 768) return 350;
+      return 410;
+    }
+
+    function buildTopicCarousel() {
+      const ring = document.getElementById("topic-carousel-ring");
+      const n = topics.length;
+      const step = 360 / n;
+      const radius = getTopicRadius();
+
+      ring.innerHTML = topics.map((t, idx) => {
+        const s = getTopicStats(t.id);
+        const pct = Math.round((s.answered / s.total) * 100);
+        return `
+          <div class="topic-3d-card" data-idx="${idx}"
+               style="background:${t.grad}; transform: rotateY(${idx * step}deg) translateZ(${radius}px);"
+               onclick="handleTopicCardClick(${idx})">
+            <div>
+              <div class="topic-card-top">
+                <span class="topic-badge-num">TOPIK ${idx + 1}</span>
+                <span class="topic-badge-num">10 Soalan</span>
+              </div>
+              <div class="topic-emoji-big">${t.emoji}</div>
+              <h4>${t.title}</h4>
+              <p class="topic-sub">Betul: <strong>${s.correct}</strong> • Salah: <strong>${s.wrong}</strong></p>
+            </div>
+            <div>
+              <div class="topic-mini-progress">
+                <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+                <div class="mini-bar-meta"><span>Kemajuan</span><span>${s.answered}/10</span></div>
+              </div>
+              <div class="topic-start-pill">${s.answered > 0 && s.answered < 10 ? "Sambung Kuiz →" : s.answered === 10 ? "Ulang Kaji ✓" : "Mula Kuiz →"}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      positionTopicCarousel();
+    }
+
+    function positionTopicCarousel() {
+      const ring = document.getElementById("topic-carousel-ring");
+      const n = topics.length;
+      const step = 360 / n;
+      const radius = getTopicRadius();
+      ring.style.transform = `translateZ(-${radius}px) rotateY(${-topicCarouselIndex * step}deg)`;
+
+      const cards = ring.querySelectorAll(".topic-3d-card");
+      cards.forEach((card, i) => {
+        let diff = Math.abs(i - topicCarouselIndex) % n;
+        if (diff > n / 2) diff = n - diff;
+        card.classList.remove("is-front", "is-side", "is-back");
+        if (diff === 0) card.classList.add("is-front");
+        else if (diff === 1) card.classList.add("is-side");
+        else card.classList.add("is-back");
+      });
+
+      document.getElementById("topic-carousel-counter").textContent = `Topik ${topicCarouselIndex + 1} / ${n}`;
+    }
+
+    function rotateTopicCarousel(delta) {
+      SoundFX.slide();
+      const n = topics.length;
+      topicCarouselIndex = (topicCarouselIndex + delta + n) % n;
+      positionTopicCarousel();
+    }
+
+    function handleTopicCardClick(idx) {
+      if (idx === topicCarouselIndex) {
+        openTopicQuiz(topics[idx].id);
+      } else {
+        SoundFX.slide();
+        topicCarouselIndex = idx;
+        positionTopicCarousel();
+      }
+    }
+
+    function renderQuickGrid() {
+      const grid = document.getElementById("quick-topic-grid");
+      grid.innerHTML = topics.map((t, idx) => {
+        const s = getTopicStats(t.id);
+        return `
+          <button class="topic-tile" type="button" onclick="openTopicQuiz('${t.id}')">
+            <div class="topic-tile-head">
+              <span class="tile-icon" style="background:${t.grad};">${t.emoji}</span>
+              <span class="stat-pill" style="padding:4px 9px;font-size:0.74rem;">
+                <span style="color:#34d399;">✓${s.correct}</span>
+                <span style="opacity:.4">|</span>
+                <span style="color:#fb7185;">✗${s.wrong}</span>
+              </span>
+            </div>
+            <h4>${idx + 1}. ${t.title}</h4>
+            <small>${s.answered}/10 dijawab • Klik untuk mula</small>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderHome() {
+      updateHeaderStats();
+      const o = getOverallStats();
+      document.getElementById("hero-donut-container").innerHTML = renderDonutSVG({
+        correct: o.correct, wrong: o.wrong, total: o.total, size: 118, stroke: 14, centerLabel: `${o.answered}/${o.total}`
+      });
+      document.getElementById("hero-donut-legend").innerHTML = `
+        <div class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span> Betul: ${o.correct}</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span> Salah: ${o.wrong}</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:rgba(255,255,255,0.2);"></span> Belum: ${o.left}</div>
+      `;
+      buildTopicCarousel();
+      renderQuickGrid();
+    }
+
+    /* =====================================================================
+       9. KUIZ FLASHCARD 3D INTERAKTIF (KAROUSEL + FLIP + A/B)
+       ===================================================================== */
+    function populateTopicSelect() {
+      const sel = document.getElementById("quiz-topic-select");
+      sel.innerHTML = topics.map((t, i) => `<option value="${t.id}">${i + 1}. ${t.emoji} ${t.title}</option>`).join("");
+      sel.value = activeTopicId;
+    }
+
+    function openTopicQuiz(topicId) {
+      activeTopicId = topicId;
+      activeQIndex = 0;
+      const idx = topics.findIndex(t => t.id === topicId);
+      if (idx >= 0) topicCarouselIndex = idx;
+      populateTopicSelect();
+      document.getElementById("quiz-topic-select").value = topicId;
+      if (currentView !== "quiz") {
+        switchView("quiz");
+      } else {
+        SoundFX.click();
+        buildFlashCarousel();
+        updateQuizUI();
+      }
+    }
+
+    function getFlashRadius() {
+      const w = window.innerWidth;
+      if (w < 460) return 540;
+      if (w < 768) return 680;
+      return 840;
+    }
+
+    function buildFlashCarousel() {
+      const topic = topics.find(t => t.id === activeTopicId);
+      const ring = document.getElementById("flash-ring");
+      const n = topic.questions.length;
+      const step = 360 / n;
+      const radius = getFlashRadius();
+
+      ring.innerHTML = topic.questions.map((q, idx) => {
+        const key = `${topic.id}_${idx}`;
+        const saved = getAnswer(topic.id, idx);
+        const isFlipped = !!flippedMap[key];
+
+        const aClass = saved
+          ? (saved.chosen === "A" ? (saved.correct ? "selected-correct" : "selected-wrong") : (q.ans === "A" ? "selected-correct" : ""))
+          : "";
+        const bClass = saved
+          ? (saved.chosen === "B" ? (saved.correct ? "selected-correct" : "selected-wrong") : (q.ans === "B" ? "selected-correct" : ""))
+          : "";
+
+        const correctText = q.ans === "A" ? q.a : q.b;
+        let bannerClass = "is-neutral", bannerEmoji = "📘", bannerTitle = "Cara Mendapatkan Jawapan", bannerSub = "Pilih A atau B di hadapan kad untuk kira skor.";
+        if (saved) {
+          if (saved.correct) {
+            bannerClass = "is-correct"; bannerEmoji = "🎉";
+            bannerTitle = "Tahniah! Jawapan Betul!";
+            bannerSub = `Anda pilih ${saved.chosen}: ${saved.chosen === "A" ? q.a : q.b}`;
+          } else {
+            bannerClass = "is-wrong"; bannerEmoji = "💡";
+            bannerTitle = "Oops! Kurang Tepat";
+            bannerSub = `Anda pilih ${saved.chosen} • Jawapan betul ialah ${q.ans}`;
+          }
+        }
+
+        const safeSpeak = q.q.replace(/'/g, "");
+
+        return `
+          <div class="flash-slot" data-qidx="${idx}" style="transform: rotateY(${idx * step}deg) translateZ(${radius}px);">
+            <div class="flipper ${isFlipped ? "is-flipped" : ""}" id="flipper-${idx}">
+              <!-- MUKA DEPAN (SOALAN + SVG + A / B) -->
+              <div class="card-face front">
+                <div class="card-color-bar" style="background:${topic.grad};"></div>
+                <div>
+                  <div class="card-header">
+                    <span class="q-chip" style="background:${topic.color};">${topic.emoji} Soalan ${idx + 1} / ${n}</span>
+                    <div class="card-mini-actions">
+                      <button class="chip-btn" type="button" onclick="speakText('${safeSpeak}')" title="Dengar soalan">🔊</button>
+                      <button class="chip-btn" type="button" onclick="toggleHint(${idx})">💡 Nota</button>
+                    </div>
+                  </div>
+
+                  <div class="visual-stage">${renderVisualSVG(q.vis, topic.color)}</div>
+
+                  <p class="question-text">${q.q}</p>
+
+                  <div class="hint-box" id="hint-${idx}">💡 <strong>Petunjuk:</strong> ${q.hint}</div>
+                </div>
+
+                <div>
+                  <div class="choices-grid">
+                    <button class="choice-btn ${aClass}" type="button" onclick="answerQuestion(${idx}, 'A')">
+                      <span class="choice-letter">A</span>
+                      <span class="choice-val">${q.a}</span>
+                    </button>
+                    <button class="choice-btn ${bClass}" type="button" onclick="answerQuestion(${idx}, 'B')">
+                      <span class="choice-letter">B</span>
+                      <span class="choice-val">${q.b}</span>
+                    </button>
+                  </div>
+
+                  <div class="flip-prompt-row">
+                    <button class="chip-btn" type="button" onclick="flipCard(${idx})">
+                      ${saved ? "📖 Lihat Semula Langkah Penyelesaian →" : "🔍 Intai Cara Penyelesaian"}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- MUKA BELAKANG (KEPUTUSAN + LANGKAH PENYELESAIAN BERNOTA) -->
+              <div class="card-face back">
+                <div class="card-color-bar" style="background:${saved ? (saved.correct ? "var(--green)" : "var(--red)") : topic.grad};"></div>
+                <div>
+                  <div class="card-header">
+                    <span class="q-chip" style="background:#1e293b;">📝 Penyelesaian S${idx + 1}</span>
+                    <button class="chip-btn" type="button" onclick="flipCard(${idx})">↩️ Soalan</button>
+                  </div>
+
+                  <div class="result-banner ${bannerClass}">
+                    <div class="result-emoji">${bannerEmoji}</div>
+                    <div>
+                      <h4>${bannerTitle}</h4>
+                      <p>${bannerSub}</p>
+                    </div>
+                  </div>
+
+                  <div class="answer-box">
+                    <div class="answer-box-title">Jawapan Tepat</div>
+                    <div class="answer-final">${q.ans}: ${correctText}</div>
+                  </div>
+
+                  <div class="steps-box">
+                    <h5>🧮 Cara Untuk Mendapatkan Jawapan:</h5>
+                    <ol class="steps-list">
+                      ${q.steps.map((st, si) => `<li><span class="step-num">${si + 1}</span><span>${st}</span></li>`).join("")}
+                    </ol>
+                  </div>
+
+                  <div class="note-tip">📌 <strong>Nota Ringkas:</strong> ${q.note}</div>
+                </div>
+
+                <div class="back-actions">
+                  <button class="back-btn flip-back" type="button" onclick="flipCard(${idx})">↩️ Lihat Kad Depan</button>
+                  <button class="back-btn next-q" type="button" onclick="${idx < n - 1 ? `moveQuestion(1)` : `finishTopicAction()`}">
+                    ${idx < n - 1 ? "Soalan Seterusnya →" : "Lihat Keputusan →"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      positionFlashCarousel();
+    }
+
+    function positionFlashCarousel() {
+      const topic = topics.find(t => t.id === activeTopicId);
+      const ring = document.getElementById("flash-ring");
+      if (!ring || !topic) return;
+      const n = topic.questions.length;
+      const step = 360 / n;
+      const radius = getFlashRadius();
+
+      ring.style.transform = `translateZ(-${radius}px) rotateY(${-activeQIndex * step}deg)`;
+
+      const slots = ring.querySelectorAll(".flash-slot");
+      slots.forEach((slot, i) => {
+        let diff = Math.abs(i - activeQIndex) % n;
+        if (diff > n / 2) diff = n - diff;
+        slot.classList.remove("active-card", "side-card", "hidden-far");
+        if (diff === 0) slot.classList.add("active-card");
+        else if (diff === 1) slot.classList.add("side-card");
+        else slot.classList.add("hidden-far");
+      });
+
+      document.getElementById("q-counter").textContent = `Soalan ${activeQIndex + 1} / ${n}`;
+    }
+
+    function updateQuizUI() {
+      const topic = topics.find(t => t.id === activeTopicId);
+      const s = getTopicStats(activeTopicId);
+      updateHeaderStats();
+
+      // Bar dot soalan 1-10
+      const dotsBar = document.getElementById("q-dots-bar");
+      dotsBar.innerHTML = topic.questions.map((_, i) => {
+        const a = getAnswer(activeTopicId, i);
+        const cls = [
+          "q-dot",
+          a ? (a.correct ? "correct" : "wrong") : "",
+          i === activeQIndex ? "active" : ""
+        ].join(" ");
+        return `<button class="${cls}" type="button" onclick="goToQuestion(${i})">${i + 1}</button>`;
+      }).join("");
+
+      // Graf donat sisi
+      document.getElementById("topic-donut-container").innerHTML = renderDonutSVG({
+        correct: s.correct, wrong: s.wrong, total: s.total, size: 146, stroke: 18, centerLabel: `${s.correct}/${s.total} Betul`
+      });
+      document.getElementById("side-correct").textContent = s.correct;
+      document.getElementById("side-wrong").textContent = s.wrong;
+      document.getElementById("side-left").textContent = s.left;
+
+      // Nota pantas sisi
+      document.getElementById("side-topic-notes").innerHTML = `
+        <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.08);color:#fff;font-weight:700;margin-bottom:8px;font-size:0.8rem;">
+          ${topic.formula}
+        </div>
+        <ul>${topic.notes.map(n => `<li>${n}</li>`).join("")}</ul>
+      `;
+
+      // Banner tamat
+      const toast = document.getElementById("finish-toast");
+      if (s.answered === s.total) {
+        toast.classList.add("show");
+        const pct = Math.round((s.correct / s.total) * 100);
+        document.getElementById("finish-title").textContent =
+          pct >= 80 ? `🏆 Hebat! Skor ${s.correct}/10 (${pct}%)!` : `🎉 Selesai! Skor ${s.correct}/10 (${pct}%)`;
+        document.getElementById("finish-sub").textContent =
+          pct >= 80 ? "Cemerlang! Teruskan ke topik seterusnya." : "Bagus! Semak langkah penyelesaian pada soalan salah untuk lebih mantap.";
+      } else {
+        toast.classList.remove("show");
+      }
+
+      positionFlashCarousel();
+    }
+
+    function toggleHint(qIdx) {
+      SoundFX.click();
+      const el = document.getElementById("hint-" + qIdx);
+      if (el) el.classList.toggle("show");
+    }
+
+    function flipCard(qIdx) {
+      SoundFX.flip();
+      const key = `${activeTopicId}_${qIdx}`;
+      flippedMap[key] = !flippedMap[key];
+      const flipper = document.getElementById("flipper-" + qIdx);
+      if (flipper) flipper.classList.toggle("is-flipped", flippedMap[key]);
+    }
+
+    function flipActiveCard() {
+      flipCard(activeQIndex);
+    }
+
+    function answerQuestion(qIdx, choice) {
+      const topic = topics.find(t => t.id === activeTopicId);
+      const q = topic.questions[qIdx];
+      const already = getAnswer(activeTopicId, qIdx);
+      const isCorrect = choice === q.ans;
+
+      // Simpan jawapan & mainkan bunyi
+      setAnswer(activeTopicId, qIdx, choice, isCorrect);
+      if (isCorrect) SoundFX.correct();
+      else SoundFX.wrong();
+
+      // Terbalikkan kad untuk menunjukkan langkah penyelesaian
+      flippedMap[`${activeTopicId}_${qIdx}`] = true;
+      buildFlashCarousel();
+      updateQuizUI();
+
+      // Jika semua 10 selesai kali pertama
+      const s = getTopicStats(activeTopicId);
+      if (!already && s.answered === s.total) {
+        setTimeout(() => {
+          SoundFX.fanfare();
+          launchConfetti();
+        }, 420);
+      }
+    }
+
+    function goToQuestion(idx) {
+      SoundFX.slide();
+      activeQIndex = idx;
+      updateQuizUI();
+    }
+
+    function moveQuestion(delta) {
+      const topic = topics.find(t => t.id === activeTopicId);
+      const n = topic.questions.length;
+      SoundFX.slide();
+      activeQIndex = (activeQIndex + delta + n) % n;
+      updateQuizUI();
+    }
+
+    function finishTopicAction() {
+      switchView("stats");
+    }
+
+    function goNextTopic() {
+      const idx = topics.findIndex(t => t.id === activeTopicId);
+      const next = topics[(idx + 1) % topics.length];
+      openTopicQuiz(next.id);
+    }
+
+    function resetCurrentTopic() {
+      if (!confirm("Ulang semula semua 10 soalan dalam topik ini?")) return;
+      delete progress[activeTopicId];
+      saveProgress();
+      topics.find(t => t.id === activeTopicId).questions.forEach((_, i) => {
+        delete flippedMap[`${activeTopicId}_${i}`];
+      });
+      activeQIndex = 0;
+      SoundFX.click();
+      buildFlashCarousel();
+      updateQuizUI();
+    }
+
+    /* =====================================================================
+       10. PAPARAN NOTA RINGKAS & PAPARAN GRAF DONAT KESELURUHAN
+       ===================================================================== */
+    function renderNotesView() {
+      const grid = document.getElementById("notes-grid");
+      grid.innerHTML = topics.map((t, i) => `
+        <article class="note-card">
+          <div class="note-card-head">
+            <div class="note-badge" style="background:${t.grad};">${t.emoji}</div>
+            <div>
+              <h4>Topik ${i + 1}: ${t.title}</h4>
+              <div class="note-kssr">Matematik Tahun 6 • KSSR Semakan</div>
+            </div>
+          </div>
+          <div class="formula-box">📌 Rumus Utama:<br>${t.formula}</div>
+          <ul class="note-bullets">
+            ${t.notes.map(n => `<li>${n}</li>`).join("")}
+          </ul>
+          <div style="margin-top:auto;padding-top:6px;">
+            <button class="btn-secondary" style="width:100%;font-size:0.84rem;" type="button" onclick="openTopicQuiz('${t.id}')">
+              ▶️ Latih Tubi Topik Ini (10 Soalan)
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderStatsView() {
+      updateHeaderStats();
+      const o = getOverallStats();
+
+      document.getElementById("overall-donut-big").innerHTML = renderDonutSVG({
+        correct: o.correct, wrong: o.wrong, total: o.total, size: 196, stroke: 22, centerLabel: `${o.correct}/${o.total} Betul`
+      });
+      document.getElementById("overall-donut-legend").innerHTML = `
+        <div class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span> Betul (${o.correct})</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:#f43f5e;"></span> Salah (${o.wrong})</div>
+        <div class="legend-item"><span class="legend-swatch" style="background:rgba(255,255,255,0.2);"></span> Belum (${o.left})</div>
+      `;
+
+      document.getElementById("stat-total-correct").textContent = o.correct;
+      document.getElementById("stat-total-wrong").textContent = o.wrong;
+      document.getElementById("stat-total-left").textContent = o.left;
+
+      const pct = o.answered > 0 ? Math.round((o.correct / o.answered) * 100) : 0;
+      const summary = document.getElementById("overall-summary-text");
+      if (o.answered === 0) {
+        summary.innerHTML = "Anda belum menjawab sebarang soalan lagi. Pilih topik pada <strong>Karousel Topik</strong> untuk bermula!";
+      } else {
+        summary.innerHTML = `Anda telah menjawab <strong>${o.answered} daripada ${o.total} soalan</strong> dengan ketepatan <strong>${pct}%</strong>. ` +
+          (pct >= 80 ? "Prestasi sangat cemerlang! Teruskan usaha anda 🌟" : "Teruskan berlatih dan baca nota ringkas pada soalan yang salah 💪");
+      }
+
+      // 8 Graf Donat mengikut topik
+      const grid = document.getElementById("topic-donuts-grid");
+      grid.innerHTML = topics.map((t, i) => {
+        const s = getTopicStats(t.id);
+        return `
+          <div class="topic-donut-card">
+            <h5>${t.emoji} ${i + 1}. ${t.shortTitle}</h5>
+            ${renderDonutSVG({ correct: s.correct, wrong: s.wrong, total: s.total, size: 112, stroke: 13, centerLabel: `${s.answered}/10` })}
+            <div class="donut-counts">
+              <span style="color:#34d399;">✓ ${s.correct} Betul</span>
+              <span style="color:#fb7185;">✗ ${s.wrong} Salah</span>
+            </div>
+            <button class="icon-btn" style="width:100%;justify-content:center;font-size:0.78rem;" type="button" onclick="openTopicQuiz('${t.id}')">
+              ${s.answered === 10 ? "Ulang Kaji" : "Sambung Kuiz"}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      // Senarai soalan salah untuk ulang kaji
+      const mistakesBox = document.getElementById("mistakes-review");
+      const mistakes = [];
+      topics.forEach(t => {
+        t.questions.forEach((q, qi) => {
+          const a = getAnswer(t.id, qi);
+          if (a && !a.correct) mistakes.push({ t, q, qi, a });
+        });
+      });
+
+      if (mistakes.length === 0) {
+        mistakesBox.innerHTML = `<p style="color:var(--text-muted);font-size:0.88rem;padding:6px 0;">
+          Tiada rekod jawapan salah buat masa ini. ${o.answered > 0 ? "Tahniah, semua jawapan anda betul! 🎉" : "Mula menjawab untuk melihat analisis di sini."}
+        </p>`;
+      } else {
+        mistakesBox.innerHTML = `<div class="review-list">` + mistakes.map(m => `
+          <div class="review-item">
+            <div style="flex:1;min-width:220px;">
+              <h6>${m.t.emoji} ${m.t.shortTitle} (S${m.qi + 1}): ${m.q.q}</h6>
+              <p>Jawapan betul: <strong style="color:#34d399;">${m.q.ans} — ${m.q.ans === "A" ? m.q.a : m.q.b}</strong> • Nota: ${m.q.note}</p>
+            </div>
+            <button class="icon-btn" type="button" onclick="jumpToMistake('${m.t.id}', ${m.qi})">Semak Kad →</button>
+          </div>
+        `).join("") + `</div>`;
+      }
+    }
+
+    function jumpToMistake(topicId, qIdx) {
+      activeTopicId = topicId;
+      activeQIndex = qIdx;
+      flippedMap[`${topicId}_${qIdx}`] = true;
+      populateTopicSelect();
+      switchView("quiz");
+    }
+
+    function resetAllProgress() {
+      if (!confirm("Adakah anda pasti mahu memadam semua rekod skor 80 soalan?")) return;
+      progress = {};
+      flippedMap = {};
+      saveProgress();
+      SoundFX.click();
+      renderStatsView();
+    }
+
+    /* =====================================================================
+       11. FUNGSI MUAT TURUN (APLIKASI, LAPORAN KEPUTUSAN & NOTA)
+       ===================================================================== */
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 250);
+    }
+
+    function downloadSelfApp() {
+      SoundFX.click();
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      triggerDownload("index.html", html, "text/html;charset=utf-8");
+    }
+
+    function downloadNotesReport() {
+      SoundFX.click();
+      const body = topics.map((t, i) => `
+        <section style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin-bottom:14px;">
+          <h2 style="margin:0 0 8px;color:#0f172a;">${i + 1}. ${t.emoji} ${t.title}</h2>
+          <p style="background:#eef2ff;padding:10px;border-radius:8px;font-weight:bold;color:#1e3a8a;">Rumus: ${t.formula}</p>
+          <ul>${t.notes.map(n => `<li>${n}</li>`).join("")}</ul>
+        </section>
+      `).join("");
+      const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><title>Nota Matematik Tahun 6</title>
+        <style>body{font-family:Arial,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.5;}</style></head>
+        <body><h1>📘 Nota Ringkas Matematik Tahun 6 (KSSR Semakan)</h1>${body}</body></html>`;
+      triggerDownload("nota-matematik-tahun-6.html", html, "text/html;charset=utf-8");
+    }
+
+    function downloadResultsReport() {
+      SoundFX.click();
+      const o = getOverallStats();
+      const rows = topics.map((t, i) => {
+        const s = getTopicStats(t.id);
+        const pct = Math.round((s.correct / s.total) * 100);
+        return `<tr><td>${i + 1}. ${t.title}</td><td>${s.correct}</td><td>${s.wrong}</td><td>${s.left}</td><td>${pct}%</td></tr>`;
+      }).join("");
+      const html = `<!DOCTYPE html><html lang="ms"><head><meta charset="UTF-8"><title>Laporan Kuiz Matematik Tahun 6</title>
+        <style>body{font-family:Arial,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;}
+        table{width:100%;border-collapse:collapse;margin-top:16px;}th,td{border:1px solid #cbd5e1;padding:10px;text-align:center;}
+        th{background:#1e293b;color:#fff;}td:first-child{text-align:left;font-weight:bold;}</style></head>
+        <body><h1>📊 Laporan Keputusan Kuiz 3D Matematik Tahun 6</h1>
+        <p><strong>Jumlah Keseluruhan:</strong> ${o.correct} Betul | ${o.wrong} Salah | ${o.left} Belum Dijawab (daripada ${o.total} soalan)</p>
+        <table><thead><tr><th>Topik</th><th>Betul</th><th>Salah</th><th>Belum</th><th>Peratus</th></tr></thead><tbody>${rows}</tbody></table>
+        <p style="margin-top:18px;color:#475569;">Dijana pada: ${new Date().toLocaleString("ms-MY")}</p></body></html>`;
+      triggerDownload("keputusan-matematik-tahun-6.html", html, "text/html;charset=utf-8");
+    }
+
+    /* =====================================================================
+       12. KAWALAN LERET (TOUCH/SWIPE), PAPAN KEKUNCI & RESIZE
+       ===================================================================== */
+    function attachSwipe(elId, onLeft, onRight) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      let startX = null;
+      el.addEventListener("touchstart", e => {
+        if (e.touches.length === 1) startX = e.touches[0].clientX;
+      }, { passive: true });
+      el.addEventListener("touchend", e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      }, { passive: true });
+    }
+
+    document.addEventListener("keydown", e => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (currentView === "home") {
+        if (e.key === "ArrowLeft") rotateTopicCarousel(-1);
+        if (e.key === "ArrowRight") rotateTopicCarousel(1);
+        if (e.key === "Enter") openTopicQuiz(topics[topicCarouselIndex].id);
+      } else if (currentView === "quiz") {
+        if (e.key === "ArrowLeft") moveQuestion(-1);
+        else if (e.key === "ArrowRight") moveQuestion(1);
+        else if (e.key === " ") { e.preventDefault(); flipActiveCard(); }
+        else if (e.key.toLowerCase() === "a") answerQuestion(activeQIndex, "A");
+        else if (e.key.toLowerCase() === "b") answerQuestion(activeQIndex, "B");
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (currentView === "home") buildTopicCarousel();
+      if (currentView === "quiz") buildFlashCarousel();
+    });
+
+    /* =====================================================================
+       13. PERMULAAN APLIKASI
+       ===================================================================== */
+    (function init() {
+      populateTopicSelect();
+      attachSwipe("topic-carousel-shell", () => rotateTopicCarousel(1), () => rotateTopicCarousel(-1));
+      attachSwipe("flash-stage", () => moveQuestion(1), () => moveQuestion(-1));
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
+```
